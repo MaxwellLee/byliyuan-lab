@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#a9c9f0">
+  <meta name="description" content="可自由搭建的初中电学实验台：实物接线、一键生成标准电路图、电流与电子流向演示">
+  <title>电学实验台 · 物理实验室</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='26' width='14' height='12' rx='2' fill='none' stroke='%230e86c6' stroke-width='2'/%3E%3Ccircle cx='44' cy='32' r='9' fill='none' stroke='%23b3692a' stroke-width='2'/%3E%3Cpath d='M22 32h13M53 32h3' stroke='%230e86c6' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <section class="orientation-gate" id="orientation-gate" hidden aria-labelledby="rotate-title">
+    <div class="phone-turn" aria-hidden="true"><span></span><i>↻</i></div>
+    <small>MOBILE LAB · LANDSCAPE</small>
+    <h1 id="rotate-title">请将手机旋转为横屏</h1>
+    <p>电路接线需要更宽的操作空间。横屏后，元件、导线和读数会更清楚，也更容易点按。</p>
+    <button id="enter-landscape" type="button">进入横屏实验</button>
+    <a href="../../index.html">返回实验库</a>
+  </section>
+
+  <section class="mobile-tutorial" id="mobile-tutorial" hidden aria-label="手机操作提示">
+    <b>三步开始实验</b>
+    <ol><li>从左侧拖出元件</li><li>拖到台面后松手</li><li>依次点两个接线柱连线</li></ol>
+    <button id="tutorial-ok" type="button">知道了，开始搭建</button>
+  </section>
+
+  <main id="stage">
+    <svg id="bench-svg" role="img" aria-label="电路实物搭建台"></svg>
+    <svg id="schematic-svg" role="img" aria-label="由实物图生成的标准电路图" hidden></svg>
+    <div class="schematic-note" id="schematic-note" hidden>原位符号视图 · 拖动元件调整 · 空白处平移 · 滚轮 / 双指缩放</div>
+  </main>
+
+  <header class="topbar">
+    <a class="back" href="../../index.html" aria-label="返回实验库">← <span>实验库</span></a>
+    <div class="title-lockup"><small>EXPERIMENT 003</small><h1>电学实验台</h1></div>
+    <div class="top-status"><i id="status-dot"></i><span id="sim-status">CIRCUIT READY</span><b id="view-status">实物台</b></div>
+  </header>
+
+  <div class="event-banner" id="event-banner" hidden>
+    <b id="event-title"></b><span id="event-detail"></span><button id="event-dismiss" aria-label="知道了">知道了</button>
+  </div>
+
+  <aside class="library-panel" id="library-panel">
+    <button class="panel-close" id="library-close" aria-label="收起元件栏">×</button>
+    <div class="panel-kicker"><span>元件</span><small>PARTS</small></div>
+    <div class="library-scroll" id="library-scroll">
+      <div id="component-list"></div>
+    </div>
+  </aside>
+  <button class="library-reopen" id="library-reopen" hidden aria-label="展开元件栏">☰ <span>元件</span></button>
+
+  <div class="hint-bar" id="hint-bar">从左侧拖出元件到台面 · 依次点两个接线柱连线 · 点元件或导线可调节、删除</div>
+
+  <div class="param-bar" id="param-bar" hidden></div>
+
+  <section class="transport" aria-label="实验控制">
+    <button id="flow-button" aria-label="循环切换：静态 / 电流方向 / 电子移动"><b>流向 · 关</b><small>电流 / 电子</small></button>
+    <button id="view-button" aria-label="切换实物台与电路图"><b>实物台</b><small>视图切换</small></button>
+    <button id="labels-button" class="active" aria-label="显示或隐藏元件名称" aria-pressed="true"><b>标签 · 开</b><small>元件名称</small></button>
+    <button id="fullscreen-button" class="fullscreen-primary" aria-label="切换全屏" aria-describedby="fullscreen-coach"><span>⛶</span><small>全屏</small></button>
+    <button id="more-button" class="more-button" aria-expanded="false" aria-controls="more-controls"><b>更多</b><small>缩放 / 复位</small></button>
+    <div class="fullscreen-coach" id="fullscreen-coach" hidden role="status">
+      <span><b>建议打开全屏</b><small>实验台更宽，接线更顺手</small></span>
+      <button id="fullscreen-coach-dismiss" type="button" aria-label="关闭全屏提示">×</button>
+    </div>
+    <div class="more-controls" id="more-controls">
+      <button id="zoom-in" aria-label="放大视图"><span>＋</span><small>放大</small></button>
+      <button id="zoom-out" aria-label="缩小视图"><span>－</span><small>缩小</small></button>
+      <button id="zoom-reset" aria-label="视图居中复位"><span>⌂</span><small>居中</small></button>
+      <button id="reset-button" aria-label="复位实验台"><span>↺</span><small>复位</small></button>
+    </div>
+  </section>
+
+  <div class="loading" id="loading">
+    <div class="loading-circuit"><i></i><i></i><b></b><span></span></div>
+    <p id="loading-title">正在准备电学实验台</p>
+    <small id="loading-detail">INITIALIZING CIRCUIT ENGINE</small>
+    <div class="loading-error" id="loading-error" hidden>
+      <b>实验台没有成功启动</b>
+      <p>请刷新页面；如果问题持续，请把这个画面截图发给我。</p>
+    </div>
+  </div>
+
+  <script>
+    window.__circuitBenchReady = false;
+    window.__showCircuitError = function (detail) {
+      if (window.__circuitBenchReady) return;
+      var loading = document.getElementById('loading');
+      if (!loading) return;
+      loading.classList.add('failed');
+      document.getElementById('loading-title').textContent = '实验台启动失败';
+      document.getElementById('loading-detail').textContent = detail || 'STARTUP ERROR';
+      document.getElementById('loading-error').hidden = false;
+    };
+    window.addEventListener('error', function (event) { window.__showCircuitError(event.message); });
+    window.addEventListener('unhandledrejection', function () { window.__showCircuitError('UNEXPECTED STARTUP ERROR'); });
+    window.setTimeout(function () { if (!window.__circuitBenchReady) window.__showCircuitError('STARTUP TIMEOUT'); }, 8000);
+  </script>
+  <script defer src="./app.bundle.js?v=20260801-led-polarity"></script>
+</body>
+</html>
