@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f7f2">
+  <meta name="description" content="万象实验室是可直接操作的跨学科互动实验集。从运动、声音到函数，改变一个条件，看看会发生什么。">
+  <title>万象实验室 · 自己动手 丰衣足食</title>
+  <link rel="icon" href="./assets/wanxiang-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/catalog.css">
+  <script defer src="./assets/catalog.js?v=cover-loop-2"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#catalog">跳到实验目录</a>
+  <header class="site-head">
+    <div class="frame head-inner">
+      <a class="brand" href="#top" aria-label="万象实验室首页">
+        <img class="brand-mark" src="./assets/wanxiang-mark.svg" alt="" width="40" height="40">
+        <div><div class="brand-name">万象实验室</div><small class="brand-en" lang="en">WANXIANG LAB</small></div>
+      </a>
+      <nav class="tools" aria-label="主页导航">
+        <a href="#catalog">实验目录</a>
+        <div class="music-player" id="music-player" role="group" aria-label="首页配乐" hidden>
+          <button class="music-toggle" id="music-toggle" type="button" title="开启音乐">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 9h4l5-4v14l-5-4H3z"/>
+              <path class="speaker-off" d="m16 9 6 6m0-6-6 6"/>
+              <path class="speaker-on" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+            </svg>
+            <span>开启音乐</span>
+          </button>
+          <label class="track-picker">
+            <span class="sr-only">选择背景音乐</span>
+            <select id="music-track">
+              <option value="./assets/music/gravity-gate.mp3">引力之门</option>
+              <option value="./assets/music/far-star-tides.mp3">远星潮汐</option>
+              <option value="./assets/music/orbital-dawn.mp3">轨道曙光</option>
+            </select>
+            <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m2 2 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </label>
+          <audio id="soundtrack" preload="none" loop></audio>
+          <span class="music-status" id="music-status" role="status"></span>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main class="frame">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="edition">跨学科互动实验集</p>
+        <h1 id="hero-title"><span>自己动手</span> <span>丰衣足食</span></h1>
+        <p class="intro">从运动、声音到函数，改变一个条件，看看会发生什么。</p>
+        <div class="hero-actions"><a class="browse" href="#catalog">浏览实验 <span aria-hidden="true">↓</span></a></div>
+      </div>
+      <figure class="graphic">
+        <svg class="guides" viewBox="0 0 600 320" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width=".85" opacity=".58">
+            <circle cx="302" cy="161" r="125" stroke-dasharray="2 5"/>
+            <path d="M22 76h12m-6-6v12m524 165h12m-6-6v12M475 56h53l14-14M78 245h64l17-17"/>
+          </g>
+          <circle cx="474" cy="56" r="2.2" fill="#ab4328"/><circle cx="160" cy="227" r="2" fill="#ab4328"/>
+        </svg>
+        <img src="./assets/saturn-plate.webp" width="1000" height="620" alt="带有多层光环的土星模型" fetchpriority="high">
+        <figcaption><a class="plate-caption" href="./experiments/galaxy/index.html"><span lang="en">SATURN</span>土星 · 进入银河系 <b aria-hidden="true">↗</b></a></figcaption>
+      </figure>
+    </section>
+    <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+      <div class="catalog-heading">
+        <h2 id="catalog-title">实验目录</h2>
+        <button id="cover-motion" class="filter" type="button" hidden>播放封面动图</button>
+        <div id="filters" class="filters" role="group" aria-label="按学科筛选" hidden></div>
+      </div>
+      <p class="sr-only" id="result" role="status"></p>
+      <div class="grid">
+        <a class="card" data-subject="物理" href="./experiments/eclipse/index.html">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="./assets/covers/eclipse-still.webp">
+            <img class="visual" src="./assets/covers/eclipse.webp" width="680" height="340" loading="lazy" alt="">
+          </picture>
+          <div class="card-body">
+            <div class="card-meta">物理 · 天文</div>
+            <h3>日食与月食</h3><span class="open-arrow" aria-hidden="true">↗</span>
+            <p class="description">换到地面和太空两个视角，看看日、地、月的影子落在哪里。</p>
+          </div>
+        </a>
+        <a class="card" data-subject="数学" href="./experiments/trigonometry/index.html">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="./assets/covers/trigonometry-still.webp">
+            <img class="visual" src="./assets/covers/trigonometry.webp" width="680" height="340" loading="lazy" alt="">
+          </picture>
+          <div class="card-body">
+            <div class="card-meta">数学 · 函数</div>
+            <h3>三角函数实验室</h3><span class="open-arrow" aria-hidden="true">↗</span>
+            <p class="description">转动单位圆上的点，看它的高度怎样画成一条正弦曲线。</p>
+          </div>
+        </a>
+        <a class="card" data-subject="物理" href="./experiments/heat-engine/index.html">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="./assets/covers/heat-engine-still.webp">
+            <img class="visual" src="./assets/covers/heat-engine.webp" width="680" height="340" loading="lazy" alt="">
+          </picture>
+          <div class="card-body">
+            <div class="card-meta">物理 · 热学</div>
+            <h3>四冲程内燃机</h3><span class="open-arrow" aria-hidden="true">↗</span>
+            <p class="description">慢放曲轴的两圈转动，观察活塞、气门和燃气怎样配合。</p>
+          </div>
+        </a>
+        <a class="card" data-subject="物理" href="./experiments/sound-lab/index.html">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="./assets/covers/sound-lab-still.webp">
+            <img class="visual" src="./assets/covers/sound-lab.webp" width="680" height="340" loading="lazy" alt="">
+          </picture>
+          <div class="card-body">
+            <div class="card-meta">物理 · 声学</div>
+            <h3>声音波形实验室</h3><span class="open-arrow" aria-hidden="true">↗</span>
+            <p class="description">录下同一个音，让不同人的声音在波形图上相遇。</p>
+          </div>
+        </a>
+        <a class="card" id="force-equilibrium-card" data-subject="物理" href="./experiments/force-equilibrium/index.html">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="./assets/covers/force-equilibrium-still.webp">
+            <img class="visual" src="./assets/covers/force-equilibrium.webp" width="680" height="340" loading="lazy" alt="">
+          </picture>
+          <div class="card-body">
+            <div class="card-meta">物理 · 力学</div>
+            <h3>力的合成与平衡</h3><span class="open-arrow" aria-hidden="true">↗</span>
+            <p class="description">改变绳子的夹角，看看维持平衡所需的拉力怎样变化。</p>
+          </div>
+        </a>
+        <a class="card" data-subject="物理" href="./experiments/galaxy/index.html">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="./assets/covers/galaxy-still.webp">
+            <img class="visual" src="./assets/covers/galaxy.webp" width="680" height="340" loading="lazy" alt="">
+          </picture>
+          <div class="card-body">
+            <div class="card-meta">物理 · 天文</div>
+            <h3>银河系</h3><span class="open-arrow" aria-hidden="true">↗</span>
+            <p class="description">从银河旋臂一路靠近太阳系，转动视角观察八大行星。</p>
+          </div>
+        </a>
+        <a class="card" data-subject="物理" href="./experiments/motion-lab/index.html">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="./assets/covers/motion-lab-still.webp">
+            <img class="visual" src="./assets/covers/motion-lab.webp" width="680" height="340" loading="lazy" alt="">
+          </picture>
+          <div class="card-body">
+            <div class="card-meta">物理 · 力学</div>
+            <h3>直线运动探究实验室</h3><span class="open-arrow" aria-hidden="true">↗</span>
+            <p class="description">量一量纸带上点与点的间距，从中读出小车的速度。</p>
+          </div>
+        </a>
+        <a class="card" id="generator-plants-card" data-subject="物理" href="./experiments/generator-plants/index.html">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="./assets/covers/generator-plants-still.webp">
+            <img class="visual" src="./assets/covers/generator-plants.webp" width="680" height="340" loading="lazy" alt="">
+          </picture>
+          <div class="card-body">
+            <div class="card-meta">物理 · 电磁感应</div>
+            <h3>发电机与发电厂</h3><span class="open-arrow" aria-hidden="true">↗</span>
+            <p class="description">转动摇柄点亮灯泡，再沿电网追踪电厂发出的电怎样到达教室。</p>
+          </div>
+        </a>
+        <a class="card" data-subject="物理" href="./experiments/home-circuit/index.html">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="./assets/covers/home-circuit-still.webp">
+            <img class="visual" src="./assets/covers/home-circuit.webp" width="680" height="340" loading="lazy" alt="">
+          </picture>
+          <div class="card-body">
+            <div class="card-meta">物理 · 电学</div>
+            <h3>家庭电路</h3><span class="open-arrow" aria-hidden="true">↗</span>
+            <p class="description">断开一盏灯的开关，观察并联的另一盏灯和干路电流怎样变化。</p>
+          </div>
+        </a>
+        <a class="card" data-subject="物理" href="./experiments/circuit-bench/index.html">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="./assets/covers/circuit-bench-still.webp">
+            <img class="visual" src="./assets/covers/circuit-bench.webp" width="680" height="340" loading="lazy" alt="">
+          </picture>
+          <div class="card-body">
+            <div class="card-meta">物理 · 电学</div>
+            <h3>电学实验台</h3><span class="open-arrow" aria-hidden="true">↗</span>
+            <p class="description">接好电源、灯泡和开关，对照实物接线与电路图。</p>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-foot"><div class="foot-inner frame"><strong>万象实验室</strong><a href="#top">回到顶部 ↑</a></div></footer>
+</body>
+</html>
