@@ -7,18 +7,18 @@
   <meta name="description" content="搭建家庭电路，观察支路通断、测电笔读数和保护器动作，判断短路、断路与漏电故障。">
   <title>家庭电路 · 万象实验室</title>
   <link rel="icon" href="../../assets/wanxiang-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/series.css">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="builder.css">
-  <script defer src="model.js"></script>
-  <script defer src="probe-art.js"></script>
-  <script defer src="probe-tool.js"></script>
-  <script defer src="diagram.js"></script>
-  <script defer src="builder-model.js"></script>
-  <script defer src="builder-canvas.js"></script>
-  <script defer src="viewport.js"></script>
-  <script defer src="builder-ui.js"></script>
-  <script defer src="app.js"></script>
+  <style>:root{color-scheme:light;--paper: #f8f7f2;--surface: #fffefa;--ink: #202b2c;--muted: #56625f;--rule: #d5d8cd;--accent: #ab4328;--accent-hover: #89341e;--focus: #11628a;--phys: #23685b;--math: #6a4d94;--radius: 12px;--sans: "Inter","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;--serif: "Noto Serif SC","Songti SC","STZhongsong","SimSun",serif;--mono: "IBM Plex Mono",Consolas,"Courier New",monospace}:focus-visible{outline:3px solid var(--focus);outline-offset:4px}</style>
+  <style>:root{--tint: #f0f3ea;--active-bg: #e6eee6;--active-edge: #9eb7a8;font-family:var(--sans);color:var(--ink);background:var(--paper)}*{box-sizing:border-box}body{margin:0;background:var(--paper);min-height:100vh}.sprite{position:absolute;width:0;height:0;overflow:hidden}button,select{font:inherit;color:inherit}button,a,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{opacity:.42;cursor:default}button{border:1px solid var(--rule);background:var(--surface);border-radius:6px}button:hover:enabled{border-color:var(--active-edge)}button svg,h2 svg,.task-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}button{display:inline-flex;gap:7px;align-items:center;justify-content:center}button[hidden],[hidden]{display:none!important}.topbar{background:var(--surface);border-bottom:1px solid var(--rule)}.bar-inner,main{max-width:1680px;margin:auto;padding:0 clamp(16px,2.65vw,48px)}.bar-inner{height:58px;display:flex;align-items:center;gap:17px}.brand{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none;font:700 18px/1.1 var(--serif);letter-spacing:.045em}.brand small{display:block;margin-top:3px;font:600 9px/1 var(--sans);letter-spacing:.14em;color:var(--muted)}.back-label{margin-left:5px;padding-left:12px;border-left:1px solid var(--rule);font:500 13px/1.5 var(--sans);color:var(--muted);letter-spacing:0}.brand:hover .back-label{color:var(--accent)}.book-btn{font-size:13px;color:var(--muted);margin-left:auto;background:transparent;border-color:var(--rule);padding:7px 12px}.book-btn svg{color:var(--phys);width:16px}.intro{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:clamp(19px,2vw,32px) 0 21px}.chapter{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;letter-spacing:.075em}.chapter span{color:var(--phys);font-weight:650;border-right:1px solid var(--rule);padding-right:8px}h1{font-family:var(--serif);font-size:clamp(30px,2.6vw,45px);line-height:1.1;letter-spacing:.03em;margin:9px 0 8px}.intro p{color:var(--muted);font-size:14px;margin:0}.modes,.tool-group{display:flex;align-items:center;gap:3px;padding:4px;border:1px solid var(--rule);border-radius:8px;background:var(--surface)}.modes button,.tool-group button{background:transparent;border:1px solid transparent;color:var(--muted)}.modes button{padding:8px 14px;font-weight:600;font-size:14px}.modes button[aria-pressed=true]{background:var(--phys);border-color:var(--phys);color:#fff}.tool-group{padding:2px;border-radius:6px}.tool-group button{border-radius:4px;padding:4px 9px;font-size:12px}.tool-group [aria-pressed=true]{color:var(--phys);background:var(--active-bg)}.tool-group svg,.reset svg{width:15px;height:15px}.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(245px,21vw,325px);gap:16px;align-items:start}.panel{border:1px solid var(--rule);border-radius:var(--radius);background:var(--surface);min-width:0;overflow:hidden}.panel-head{min-height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid var(--rule);gap:10px}.panel-head h2{margin:0;font-size:16px;font-weight:650;display:flex;align-items:center;gap:10px;letter-spacing:.025em}.panel-head h2 svg{color:var(--phys)}.state-chip{display:flex;align-items:center;gap:7px;font-size:12px;color:#206438;background:#edf8ef;border:1px solid #b8d7bd;border-radius:20px;padding:4px 10px}.state-chip i,.live-dot{width:6px;height:6px;background:#318652;border-radius:100%}.state-chip.fault{color:#91400c;background:#fff2e5;border-color:#e5bb93}.state-chip.fault i{background:#b35b22}.state-chip.off{color:#425b69;background:#f0f4f7;border-color:#c8d5dd}.state-chip.off i{background:#728899}.tools{display:flex;align-items:center;gap:9px;padding:9px 16px;background:var(--paper);border-bottom:1px solid var(--rule);min-height:49px}.tools label,.reset{font-size:12px;color:var(--muted)}select{border:1px solid var(--rule);background:var(--surface);border-radius:5px;min-height:30px;padding:3px 23px 3px 8px;cursor:pointer;font-size:13px}.tool-sep{height:20px;width:1px;background:var(--rule);margin:0 3px}.reset{margin-left:auto;padding:4px 5px;border-color:transparent;background:transparent}.surface{background:#fff}.drawing-scroll{max-width:100%;overflow:auto;scrollbar-width:thin;scrollbar-color:#b4c0b5 var(--paper)}.drawing-scroll:focus:not(:focus-visible){outline:none}#drawing{width:100%}#drawing>svg{display:block;width:100%;height:auto}.canvas-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:9px;padding:8px 15px 13px}.legend{display:flex;gap:14px;font-size:11px;color:var(--muted)}.model-note{margin-right:auto;color:var(--muted);font-size:11px}.legend span{display:flex;align-items:center;gap:5px;white-space:nowrap}.legend i{width:15px;height:3px;border-radius:2px}.l{background:#c33534}.n{background:#226cc0}.pe{background:#227749}.zoom{display:flex;align-items:center;border:1px solid var(--rule);border-radius:5px;background:var(--surface);margin-left:auto}.zoom button{border:0;background:none;width:27px;height:26px;font:16px var(--mono);color:var(--ink)}.zoom output{font:11px var(--mono);color:var(--muted)}.zoom button:last-child{border-left:1px solid var(--rule);border-radius:0}.zoom svg{width:14px;height:14px}.board-note{padding:10px 16px;min-height:37px;border-top:1px solid var(--rule);font-size:12px;color:var(--muted);line-height:1.55;display:flex;align-items:baseline;gap:9px}.board-note:before{content:"";flex:none;border-radius:50%;width:5px;height:5px;background:var(--phys);align-self:center}.rail{grid-column:2;grid-row:1 / span 2;display:grid;gap:13px}.rail .panel-head{min-height:46px}.meter{margin:15px 16px 4px;padding:13px 15px 11px;border:1px solid var(--rule);border-radius:6px;background:var(--tint)}.meter div{font-size:12px;color:var(--muted)}.meter div span{float:right;color:var(--phys);font:italic 15px Georgia}.meter strong{font:500 clamp(32px,3vw,46px)/1.24 var(--mono);color:var(--phys);letter-spacing:-.055em}.meter small{margin-left:8px;color:var(--phys);font:15px var(--mono)}.metrics{padding:0 18px;margin:2px 0 9px}.metrics>div,.sw-row{display:flex;align-items:center;justify-content:space-between;gap:7px}.metrics>div{padding:7px 0;font-size:12px;color:var(--muted)}.metrics dd{margin:0;color:var(--muted);font:13px var(--mono)}.metrics b{font:600 16px var(--mono);color:var(--ink)}.branches #switches{padding:3px 16px 7px}.sw-row{width:100%;border:0;border-bottom:1px solid var(--rule);border-radius:0;min-height:34px;padding:4px 0;background:none;color:var(--ink);text-align:left;font-size:13px}.sw-row:last-child{border-bottom:0}.sw-row:hover{color:var(--phys)}.sw-row span:last-child{font-size:11px;background:#edf8ef;color:#206438;border-radius:4px;padding:2px 7px}.sw-row .open,.sw-row .trip{background:var(--tint)!important;color:var(--muted)!important}.sw-row .trip{color:#91400c!important;background:#fff2e5!important}.detail{padding:13px 17px 15px}.detail h3{font-size:14px;margin:0 0 6px;color:var(--ink)}.detail p,.task-body p{font-size:13px;color:var(--muted);line-height:1.65;margin:0}.task{display:flex;align-items:flex-start;gap:13px;padding:15px 18px;background:var(--surface)}.task-icon{background:var(--active-bg);border:1px solid var(--active-edge);color:var(--phys);border-radius:8px;width:35px;height:35px;display:grid;place-items:center;flex:none}.task-label{color:var(--phys);font-size:11px;letter-spacing:.08em;margin-bottom:3px}.task-body{flex:1;min-width:0}.task-body h2{font-size:16px;margin:0 0 4px}.task-body #feedback:not(:empty){margin-top:8px;color:var(--accent)}.task button,#next{padding:6px 10px;white-space:nowrap;font-size:12px}.task button svg{width:14px}.task #repair{align-self:center}.task #answer-area{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:10px}.task label{color:var(--muted);font-size:12px}footer{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px;margin:17px 0 22px}footer button{border:0;background:none;font-size:12px;color:var(--phys);padding:4px}dialog{width:min(880px,94vw);max-height:87vh;padding:0;background:var(--surface);border:1px solid var(--rule);border-radius:12px;color:inherit;box-shadow:0 16px 72px #24374633}dialog::backdrop{background:#24374677}.dialog-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:13px 20px;background:var(--surface);border-bottom:1px solid var(--rule);z-index:1}.dialog-head h2{font-size:18px;margin:0}.dialog-head button{width:32px;height:32px;font-size:21px}#reference-body{padding:17px 20px 22px}.ref-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.ref-tabs button{font-size:13px;padding:6px 12px}.ref-tabs [aria-pressed=true]{color:var(--phys);border-color:var(--active-edge)}.ref-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}figure{margin:0}figure img{width:100%;max-height:46vh;display:block;object-fit:contain;background:#fff;border-radius:5px}.ref-grid img{height:190px}figcaption{font-size:13px;margin-top:7px;color:var(--ink)}dialog p{font-size:14px;line-height:1.8;color:var(--muted)}dialog h3{font-size:16px;margin:14px 0 5px}@media(min-width:1700px){main{padding-top:5px}}@media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr) 220px;gap:11px}.rail{gap:10px}.tools{padding:8px;gap:6px}.drawing-scroll{max-height:580px}#drawing{min-width:640px}.panel-head{padding:0 13px}}@media(max-width:760px){main,.bar-inner{padding-left:12px;padding-right:12px}.bar-inner{height:48px}.intro{margin:17px 0 13px;align-items:flex-start;flex-wrap:wrap;gap:12px}.intro p{font-size:13px}.modes{padding:2px}.modes button{padding:6px 10px;font-size:12px}.layout{display:flex;flex-direction:column;gap:10px}.layout>*{width:100%}.rail{order:3;grid-template-columns:1fr 1fr}.inspector{grid-column:1/-1}.board{order:1}.task{order:2}.drawing-scroll{max-height:none}#drawing{min-width:620px}.canvas-foot{padding:7px 9px;gap:6px}.legend{gap:7px}.legend i{width:11px}.task{padding:12px;flex-wrap:wrap}.task #repair{margin-left:auto}.panel-head{min-height:43px}.rail .panel-head h2{font-size:14px}.meter{margin:9px 8px 3px;padding:9px}.metrics{padding:0 10px}.branches #switches{padding:4px 10px}.metrics>div{padding:5px 0}.ref-grid{gap:8px}.ref-grid img{height:130px}}@media(max-width:440px){.tools{flex-wrap:wrap;gap:5px}.tool-group button{padding:4px 5px}.tools select{padding-right:0;max-width:130px}.tool-sep{margin:0}.reset span{display:none}.task-icon{width:28px;height:28px}.task{gap:8px}.board-note{padding:8px 10px}.bar-inner{gap:11px}.book-btn{padding:5px 9px}.brand{font-size:15px}}.scroll-help{display:none}.rail>.task{grid-column:1/-1;flex-wrap:wrap;order:-1}.rail>.task .task-icon{display:none}.rail>.task .task-body{flex-basis:100%}.rail>.task #repair{margin-left:auto}@media(min-width:981px)and (max-height:850px){.bar-inner{height:45px}.intro{margin:14px 0}.intro h1{font-size:32px;margin:5px 0}.panel-head{min-height:42px}.tools{min-height:43px;padding-top:6px;padding-bottom:6px}.canvas-foot{padding-top:4px;padding-bottom:6px}}@media(max-width:980px){.scroll-help{display:block;margin:0;padding:7px 12px 0;color:var(--muted);font-size:11px}}.protection-link{margin-left:auto;padding:4px 9px;min-height:28px;font-size:12px;color:var(--phys);background:var(--surface);border-color:var(--rule)}.protection-guide h3:first-child{margin-top:0}.protection-guide .protection-standard{padding:9px 12px;border-left:3px solid var(--phys);background:var(--tint)}.protection-guide a{color:var(--focus)}.protection-guide table{width:100%;border-collapse:collapse;font-size:14px}.protection-guide caption{font-weight:650;text-align:left;margin:8px 0}.protection-guide th,.protection-guide td{border:1px solid var(--rule);padding:7px 10px;text-align:left}.protection-guide thead{background:var(--tint)}.protection-guide tbody th{font-weight:500}.protection-demos{display:flex;gap:8px;flex-wrap:wrap}.protection-demos button{min-height:35px;padding:5px 12px;color:var(--phys)}@media(max-width:440px){.protection-guide table{font-size:12px}.protection-guide th,.protection-guide td{padding:5px}.protection-link{padding:3px 6px;white-space:nowrap}}.probe-instruction{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:8px 14px;background:var(--tint);color:var(--ink);font-size:12px;line-height:1.6;border-bottom:1px solid var(--rule)}.probe-instruction button{padding:4px 9px;color:var(--phys);background:#fff;white-space:nowrap;font-size:12px}#probe-closeup{display:grid;place-items:center;margin:8px 0;padding:4px;background:var(--paper);border:1px solid var(--rule);border-radius:7px}#probe-closeup svg{width:100%;height:105px}.probe-guide-model{display:grid;place-items:center;background:var(--paper);border-radius:6px}.probe-guide-model svg{width:min(100%,450px);height:min(28vh,220px)}@media(max-width:760px),(pointer:coarse){button,select,.brand{min-height:44px}.zoom button,.dialog-head button,.tools .reset{min-width:44px;min-height:44px}.sw-row,.protection-link,.protection-demos button{min-height:44px}.protection-link{border-block-color:transparent;background:transparent}.model-note{flex-basis:100%;order:1}}</style>
+  <style>#builder{display:grid;grid-template-columns:clamp(173px,14vw,208px) minmax(0,1fr) clamp(195px,16vw,250px);align-items:start;gap:12px}#builder .panel-head{padding:0 14px;min-height:44px}#builder .panel-head h2{font-size:15px}.build-help{margin:12px 12px 9px;font-size:12px;color:var(--muted)}#build-palette{display:grid;align-content:start;gap:7px;padding:7px 9px;max-height:clamp(270px,48vh,580px);overflow:auto;scrollbar-width:thin;scrollbar-color:#b4c0b5 transparent}.palette-group summary{cursor:pointer;color:var(--muted);font-size:12px;font-weight:650;padding:6px 3px}.palette-items{display:grid;gap:4px}.build-item:disabled{opacity:.7;cursor:default}.build-item{display:grid;grid-template-columns:39px 1fr 9px;gap:7px;min-height:46px;padding:3px 7px;text-align:left;background:var(--surface);border-color:var(--rule);cursor:grab;touch-action:none;user-select:none}.build-item:active{cursor:grabbing}.build-item:hover{background:var(--tint)}.build-item .build-preview{display:grid;place-items:center;height:40px}.build-preview>svg{display:block;width:38px;height:38px;stroke:none}.build-item strong,.build-item small{display:block}.build-item strong{font-size:13px;font-weight:550;color:var(--ink)}.build-item small{font:11px/1.6 var(--mono);color:var(--muted)}.build-grip{width:8px;height:16px;background:radial-gradient(circle at 2px 2px,#91a6b3 1px,transparent 1.3px) 0 0 / 4px 5px}.build-field{display:grid;gap:5px;font-size:12px;color:var(--muted)}.build-field select{width:100%}.build-library>.build-field{padding:13px 11px}.build-board{min-width:0}.build-tools{min-height:42px;padding:5px 12px}#build-count{color:var(--muted);font-size:12px}#build-compact-amps{display:none}#build-pan-hint{font-size:11px;color:var(--muted);margin-right:auto}.build-tools .reset{padding:5px}#build-reset{padding:4px 6px;background:transparent;font-size:12px;color:var(--muted)}#build-scroll{max-width:100%;overflow:auto;scrollbar-width:thin;scrollbar-color:#b4c0b5 var(--paper)}#build-drawing{width:100%}#build-drawing>svg{display:block;width:100%;height:auto}.build-board.drop-ready{border-color:var(--phys)}.build-board .canvas-foot{padding:6px 12px 9px}.build-board .board-note{min-height:45px}.build-rail{display:grid;min-width:0;gap:12px}.build-rail .meter{margin:12px 12px 5px}.build-rail .metrics{padding:0 13px}.build-selection{padding:11px 13px 14px}.build-selection p{margin:0;font-size:13px;line-height:1.6}.build-selection #build-selection-state{color:var(--muted);font-size:12px;margin:2px 0 10px}.build-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.build-actions button{font-size:12px;min-height:31px;padding:4px 9px}#build-terminals{display:grid;gap:5px;margin-bottom:10px}.terminal-row{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:12px;color:var(--muted)}.terminal-row button{min-width:30px;min-height:29px;padding:3px 5px;color:var(--terminal-ink);border-color:var(--terminal-ink);font:600 12px var(--mono)}.terminal-row [data-line=L]{--terminal-ink: #b02e2f}.terminal-row [data-line=N]{--terminal-ink: #1c61ad}.terminal-row [data-line=PE]{--terminal-ink: #226a43}.terminal-row button[aria-pressed=true]{background:var(--terminal-ink);color:#fff}#build-pending{border-top:1px solid var(--rule);padding-top:10px;margin-top:10px}#build-wire-label{color:var(--ink);overflow-wrap:anywhere}#build-delete{margin-left:auto;color:#963b2b}.build-trip{margin:8px 12px 14px;border-left:2px solid #ce893e;padding-left:8px;font-size:12px;line-height:1.6;color:#91400c}.palette-ghost{position:fixed;left:0;top:0;z-index:10;pointer-events:none;background:var(--active-bg);color:var(--phys);border:1px solid var(--active-edge);padding:6px 12px;border-radius:7px;font-size:13px}@media(max-width:1120px)and (min-width:741px){#builder{grid-template-columns:154px minmax(0,1fr)}.build-rail{grid-column:2;grid-template-columns:1fr 1fr}.build-library{grid-row:span 2}}@media(max-width:740px){#builder{grid-template-columns:minmax(0,1fr);gap:9px}.build-board{grid-row:1}#builder .panel-head{min-height:37px;padding:0 11px}.build-library{display:grid;grid-template-columns:1fr auto;align-items:center}.build-library .panel-head{border:0}.build-help{margin:5px 10px;text-align:right;font-size:11px}#build-palette{grid-column:1/-1;gap:1px;padding:7px;max-height:28vh}.palette-items{grid-template-columns:repeat(3,minmax(0,1fr))}.palette-group summary{padding:4px 2px}.build-item{grid-template-columns:27px 1fr;gap:4px;padding:2px 4px}.build-item .build-preview{height:30px}.build-preview>svg{width:27px;height:27px}.build-item strong{font-size:12px}.build-item small{font-size:10px}.build-grip{display:none}.build-library>.build-field{grid-column:1/-1;padding:6px 9px;display:flex;align-items:center;gap:7px}.build-library>.build-field select{width:auto;font-size:12px}.build-tools{min-height:36px;padding:4px 9px}#build-compact-amps{display:inline;font:12px var(--mono);color:var(--phys)}.build-rail{grid-template-columns:1fr 1fr;gap:8px}.build-board .canvas-foot{padding:4px 8px}.build-selection{padding:9px}}@media(max-width:760px),(pointer:coarse){.build-actions button,.terminal-row button,.palette-group summary{min-height:44px}.palette-group summary{align-content:center}.terminal-row button{min-width:44px}}html:has(#builder:not([hidden])){overflow-anchor:none}</style>
+  
+  
+  
+  
+  
+  
+  
+  
+  
 </head>
 <body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -137,4 +137,2012 @@
   </article>
 </template>
 <dialog id="reference" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title">教材对照</h2><button id="close-dialog" aria-label="关闭">×</button></div><div id="reference-body"></div></dialog>
-</body></html>
+<script>(() => {
+  "use strict";
+
+  const voltage = 220;
+  const watts = { lamp1: 40, lamp2: 40, fan: 60, kettle: 1800, ac: 1200 };
+  const branchLoads = { lighting: ["lamp1", "lamp2"], socket: ["fan", "kettle"], ac: ["ac"] };
+  const ratings = { main: 32, lighting: 10, socket: 10, ac: 16 };
+  const faults = ["lamp-open", "short", "overload", "leak", "neutral-open"];
+  const heaterWatts = 1800;
+  const leakageMilliamps = 60;
+  const residualRating = 30;
+
+  function create(scenario = "normal") {
+    if (scenario !== "normal" && !faults.includes(scenario)) throw new RangeError("未知实验场景");
+    return protect({
+      scenario,
+      fault: scenario === "normal" ? null : scenario,
+      loads: { lamp1: true, lamp2: true, fan: true, kettle: true, ac: true },
+      breakers: { main: true, lighting: true, socket: true, ac: true },
+      trips: { main: null, lighting: null, socket: null, ac: null },
+      lastTrip: null,
+    });
+  }
+
+  function read(state) {
+    const active = {};
+    const branches = {};
+    let power = 0;
+    for (const [branch, loads] of Object.entries(branchLoads)) {
+      const closed = state.breakers[branch];
+      const energized = closed && state.breakers.main;
+      let branchPower = 0;
+      for (const load of loads) {
+        const brokenReturn = branch === "lighting" && state.fault === "neutral-open";
+        const brokenFilament = load === "lamp1" && state.fault === "lamp-open";
+        active[load] = energized && state.loads[load] && !brokenReturn && !brokenFilament;
+        if (active[load]) branchPower += watts[load];
+      }
+      if (branch === "socket" && energized && state.fault === "overload") branchPower += heaterWatts;
+      const reason = state.trips[branch];
+      branches[branch] = { closed, energized, tripped: Boolean(reason), reason, current: branchPower / voltage, power: branchPower };
+      power += branchPower;
+    }
+    // All reported readings describe the settled state after protective operation.
+    const leakage = state.fault === "leak" && active.kettle ? leakageMilliamps : 0;
+    return { voltage, power, current: power / voltage, leakage, active, branches };
+  }
+
+  function protect(state) {
+    if (!state.breakers.main) return state;
+    const { branches, leakage } = read(state);
+    let branch;
+    let reason;
+    if (branches.lighting.energized && state.fault === "short") {
+      branch = "lighting";
+      reason = "short";
+    } else if (leakage >= residualRating) {
+      branch = "socket";
+      reason = "leak";
+    } else if (branches.socket.current > ratings.socket) {
+      // The virtual overload scene compresses the thermal trip delay.
+      branch = "socket";
+      reason = "overload";
+    }
+    if (branch) {
+      state.lastTrip = { branch, reason, current: branches[branch].current, leakage };
+      state.breakers[branch] = false;
+      state.trips[branch] = reason;
+    }
+    return state;
+  }
+
+  function act(previous, action, id) {
+    const state = { ...previous, loads: { ...previous.loads }, breakers: { ...previous.breakers }, trips: { ...previous.trips } };
+    if (action === "toggleLoad" && Object.hasOwn(watts, id)) {
+      state.loads[id] = !state.loads[id];
+    } else if (action === "toggleBreaker" && Object.hasOwn(ratings, id)) {
+      state.breakers[id] = !state.breakers[id];
+      state.trips[id] = null;
+    } else if (action === "repair") {
+      state.fault = null;
+    } else {
+      return previous;
+    }
+    return protect(state);
+  }
+
+  function probe(state, point) {
+    const lightingFed = state.breakers.main && state.breakers.lighting;
+    const returnAtLinePotential = state.fault === "neutral-open" && lightingFed && (state.loads.lamp1 || state.loads.lamp2);
+    let live;
+    if (point === "main-L") {
+      live = state.breakers.main;
+    } else if (point === "main-N") {
+      live = false;
+    } else if (point === "supply-L") {
+      live = true;
+    } else if (point === "supply-N" || point === "PE") {
+      live = false;
+    } else if (["lighting-L", "socket-L", "ac-L"].includes(point)) {
+      live = state.breakers.main && state.breakers[point.split("-")[0]];
+    } else if (point === "lamp1-L" || point === "lamp2-L") {
+      live = returnAtLinePotential || (lightingFed && state.loads[point.split("-")[0]]);
+    } else if (point === "lighting-N") {
+      // A closed switch and intact filament pull the isolated downstream neutral
+      // toward line potential even though the lamp has no operating current.
+      live = returnAtLinePotential;
+      if (live) return { live, text: "氖管发光。断点下游的中性线经已接通的灯丝与相线相连。" };
+    } else if (point === "socket-N" || point === "ac-N") {
+      live = false;
+    } else {
+      return { live: null, text: "请选择图中标记的测点。" };
+    }
+    return { live, text: live ? "氖管发光。此点相对大地有较高电压。" : "氖管不发光。在本模型中，此点对地电压未使氖管发光。" };
+  }
+
+  globalThis.HomeCircuit = { create, act, read, probe, watts, ratings, heaterWatts, leakageMilliamps, residualRating };
+})();
+</script>
+<script>(() => {
+  "use strict";
+
+  // The tip of the textbook's illustrated tester is the origin. Its metal clip
+  // and neon tube retain their positions when the hand is scaled or mirrored.
+  const bounds = {x: -8, y: -117, width: 332, height: 208};
+  const points = {
+    tip: {x: 0, y: 0},
+    clip: {x: 154, y: -64},
+    neon: {x: 95.5, y: -39}
+  };
+  function svg(live) {
+    const litTube = live === true ? `
+      <g transform="translate(95.5 -39) rotate(-22)">
+        <ellipse rx="12" ry="4.4" fill="#fc6340" opacity=".55"/>
+        <rect x="-9.8" y="-2.85" width="19.6" height="5.7" rx="2.65" fill="#ed442a"/>
+        <path d="M-6.7 0h13.4" stroke="#ffcc85" stroke-width="2.4" stroke-linecap="round"/>
+      </g>` : "";
+    return `<g data-probe-neon="${live === true ? "on" : "off"}" pointer-events="none">
+      <image href="assets/probe-grip.webp" x="-8" y="-117" width="332" height="208"/>
+      ${litTube}
+    </g>`;
+  }
+  window.HomeProbeArt = {
+    bounds, points, svg,
+    source: "assets/probe-textbook.webp",
+    caption: "图 19.2-4　一种测电笔及其使用方法 · 第 135 页"
+  };
+})();
+</script>
+<script>(() => {
+  "use strict";
+
+  const ns = "http://www.w3.org/2000/svg";
+  let observer;
+  let stopScroll;
+
+  function disconnect() {
+    observer?.disconnect();
+    observer = null;
+    stopScroll?.();
+    stopScroll = null;
+  }
+
+  // Project a click in the enlarged hit area back onto the center of the wire.
+  function contactOnWire(svg, path, event) {
+    const local = new DOMPoint(event.clientX,event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+    const length = path.getTotalLength();
+    if (!length) return path.getPointAtLength(0);
+    const step = length / Math.max(1,Math.ceil(length / 8));
+    function distance(s) {
+      const p = path.getPointAtLength(s);
+      return Math.hypot(p.x-local.x,p.y-local.y);
+    }
+    let best = 0, min = distance(0);
+    for (let s = step; s < length + step / 2; s += step) {
+      const d = distance(Math.min(s,length));
+      if (d < min) { min = d; best = s; }
+    }
+    let a = Math.max(0,best-step), b = Math.min(length,best+step);
+    for (let i=0;i<16;i++) {
+      const left = a+(b-a)/3, right = b-(b-a)/3;
+      if (distance(left) < distance(right)) b = right;
+      else a = left;
+    }
+    return path.getPointAtLength((a+b)/2);
+  }
+
+  function mountPen(svg, contact, live) {
+    const art = window.HomeProbeArt;
+    const layer = document.createElementNS(ns,"g");
+    layer.dataset.heldProbe = live ? "lit" : "unlit";
+    layer.setAttribute("aria-hidden","true");
+    layer.setAttribute("pointer-events","none");
+    layer.innerHTML = art.svg(live);
+    svg.append(layer);
+    const scroller = svg.closest(".drawing-scroll");
+    function position() {
+      const matrix = svg.getScreenCTM();
+      if (!matrix || !matrix.a) return;
+      const tip = new DOMPoint(contact.x,contact.y).matrixTransform(matrix);
+      const view = scroller.getBoundingClientRect();
+      const box = art.bounds;
+      const size = Math.min(204,view.width*0.36);
+      const pixels = size/box.width;
+      const place = (origin,low,high,start,span) => {
+        const overflow = sign => {
+          const p = origin + sign * pixels * start;
+          const q = origin + sign * pixels * (start + span);
+          return Math.max(0,low-Math.min(p,q)) + Math.max(0,Math.max(p,q)-high);
+        };
+        return overflow(1) <= overflow(-1) ? 1 : -1;
+      };
+      const sx = place(tip.x, view.left, view.right, box.x, box.width);
+      const sy = place(tip.y, view.top, view.bottom, box.y, box.height);
+      const scale = pixels/matrix.a;
+      layer.setAttribute("transform",`translate(${contact.x} ${contact.y}) scale(${sx*scale} ${sy*scale})`);
+    }
+    position();
+    observer = new MutationObserver(position);
+    observer.observe(svg,{attributes:true,attributeFilter:["viewBox"]});
+    scroller.addEventListener("scroll",position,{passive:true});
+    stopScroll = () => scroller.removeEventListener("scroll",position);
+  }
+
+  function bind(svg, options, points) {
+    disconnect();
+    if (options.contact) mountPen(svg,options.contact,options.contact.live);
+    function activate(event) {
+      const dot = event.target.closest("[data-probe]");
+      const wire = event.target.closest("[data-test-wire]");
+      if (!dot && !wire) return;
+      if (event.type === "keydown" && (!dot || !["Enter"," "].includes(event.key))) return;
+      event.preventDefault();
+      const id = dot ? dot.dataset.probe : wire.dataset.testWire;
+      const point = dot && points.find(entry => entry[0] === id);
+      const loc = point ? {x:point[1],y:point[2]} : contactOnWire(svg,wire,event);
+      const container = svg.parentElement;
+      options.onProbe(id,{x:loc.x,y:loc.y});
+      if (event.type === "keydown") container.querySelector(`[data-probe="${id}"]`)?.focus({preventScroll:true});
+    }
+    svg.addEventListener("click",activate);
+    svg.addEventListener("keydown",activate);
+  }
+
+  function closeup(live) {
+    const art = window.HomeProbeArt;
+    const b = art.bounds;
+    return `<svg role="img" aria-label="手指接触笔卡、握住绝缘笔身的测电笔模型" viewBox="${b.x-3} ${b.y-3} ${b.width+6} ${b.height+6}">${art.svg(live)}</svg>`;
+  }
+
+  function gripGuide(live) {
+    const art = window.HomeProbeArt;
+    const {tip,neon,clip} = art.points;
+    const label = (point, x, y, name) =>
+      `<path d="M${point.x} ${point.y} L${x} ${y}" fill="none" stroke="#436076" stroke-width="1"/>
+       <text x="${x}" y="${y + (y > point.y ? 15 : -6)}" text-anchor="middle" fill="#193448" font-size="13">${name}</text>`;
+    return `<svg role="img" aria-label="正确握法，标出了金属笔卡、氖管和金属笔尖" viewBox="-24 -124 357 223">
+      ${art.svg(live)}${label(tip,11,24,"金属笔尖")}${label(neon,93,5,"氖管")}${label(clip,103,-96,"金属笔卡")}
+    </svg>`;
+  }
+
+  window.HomeProbeTool = {bind,disconnect,closeup,gripGuide};
+})();
+</script>
+<script>(() => {
+  "use strict";
+
+  const colors = { L: "#c33534", N: "#226cc0", PE: "#227749" };
+  const names = {
+    meter: "电能表", main: "总开关", socket: "插座支路漏电保护断路器",
+    "ac-breaker": "空调支路断路器", lighting: "照明支路断路器",
+    outlet1: "电风扇三孔插座", outlet2: "电热水壶三孔插座", "outlet-ac": "空调三孔插座",
+    earth: "保护接地", fan: "电风扇", kettle: "电热水壶", ac: "空调",
+    lamp1: "灯 1", lamp2: "灯 2", switch1: "灯 1 开关", switch2: "灯 2 开关"
+  };
+  const testPoints = [
+    ["supply-L", 55, 169, "进户相线"], ["supply-N", 55, 189, "进户中性线"],
+    ["PE", 96, 214, "保护线"], ["socket-L", 260, 243, "插座相线"],
+    ["socket-N", 228, 260, "插座中性线"], ["ac-L", 562, 202, "空调相线"],
+    ["ac-N", 554, 258, "空调中性线"], ["lighting-L", 825, 235, "照明相线"],
+    ["lighting-N", 845, 275, "照明中性线"], ["lamp1-L", 742, 368, "灯 1 开关后"],
+    ["lamp2-L", 890, 368, "灯 2 开关后"]
+  ];
+
+  const label = (x, y, text, size = 15, color = "#223a4e", extra = "") =>
+    `<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" fill="${color}" ${extra}>${text}</text>`;
+  const box = (x, y, w, h, r, fill, stroke = "none") =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}"/>`;
+  const circle = (x, y, r, fill, stroke = "none", sw = 1) =>
+    `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  const line = (d, color, width, extra = "") =>
+    `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
+  const screw = (x, y, r = 3.7) => circle(x, y, r, "#707f87", "#c1cacb") +
+    line(`M${x-r/2} ${y+r/2}l${r} ${-r}`, "#33434c", 1.1);
+
+  const defs = `<defs>
+    <linearGradient id="hc-ivory" x2=".2" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f8f3e6"/><stop offset=".62" stop-color="#dddccd"/><stop offset="1" stop-color="#b7bdba"/></linearGradient>
+    <linearGradient id="hc-blue" x2="0" y2="1"><stop stop-color="#6394b7"/><stop offset=".5" stop-color="#36729f"/><stop offset="1" stop-color="#254b6a"/></linearGradient>
+    <linearGradient id="hc-metal"><stop stop-color="#8399a5"/><stop offset=".2" stop-color="#d8e0df"/><stop offset=".55" stop-color="#eff2e8"/><stop offset="1" stop-color="#889fa7"/></linearGradient>
+    <linearGradient id="hc-glass" x2=".3" y2="1"><stop stop-color="#896748"/><stop offset=".6" stop-color="#f4c469"/><stop offset="1" stop-color="#ffdf89"/></linearGradient>
+    <radialGradient id="hc-light"><stop stop-color="#ffda8a" stop-opacity=".36"/><stop offset=".55" stop-color="#ffd58e" stop-opacity=".12"/><stop offset="1" stop-color="#ffd58e" stop-opacity="0"/></radialGradient>
+    <pattern id="hc-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#b9cfdc" stroke-width=".6" opacity=".45" fill="none"/></pattern>
+    <style>
+      .hc-part,.hc-point{cursor:pointer;outline:none}
+      .hc-part:hover .hc-ring,.hc-part:focus-visible .hc-ring,.hc-selected .hc-ring{opacity:1}
+      .hc-ring{fill:transparent;stroke:#0876b2;stroke-width:1.5;stroke-dasharray:4 3;opacity:0}
+      .hc-point:hover .hc-halo,.hc-point:focus-visible .hc-halo,.hc-chosen .hc-halo{stroke:#083f70;stroke-width:3}
+      .hc-probing .hc-part{pointer-events:none}
+      @media(prefers-reduced-motion:no-preference){.hc-spin{animation:hc-spin 4s linear infinite}}
+      @keyframes hc-spin{to{transform:rotate(360deg)}}
+    </style>
+  </defs>`;
+
+  function wire(kind, d) {
+    // The white clearance at an unconnected crossing distinguishes it from a junction dot.
+    return line(d, "#ffffff", 7.1) + line(d, colors[kind], 3.1);
+  }
+  const junction = (kind, x, y) => circle(x, y, 3.8, colors[kind], "#ffffff", .7);
+
+  function meter() {
+    return box(2, 4, 92, 93, 6, "#b9c8cc") + box(0, 0, 92, 91, 6, "url(#hc-ivory)", "#82939c") +
+      box(7, 7, 78, 46, 3, "#d5d7c9", "#90998e") + box(12, 13, 68, 24, 2, "#233b41") +
+      label(46, 30, "kW·h", 13, "#b5d5bd", 'font-family="monospace" letter-spacing="2"') +
+      line("M15 44h38m-38 4h25", "#969d93", 1.5) + circle(73, 45, 2.7, "#a44b3e") +
+      box(4, 60, 84, 28, 3, "#d0d0c5", "#abb2a6") +
+      [14, 34, 61, 79].map(x => screw(x, 78)).join("") +
+      label(46, 57, "单相电能表", 6.8, "#404c50");
+  }
+
+  function breaker(width, amp, on, tripped, rcd, single) {
+    const core = rcd ? 54 : width;
+    const poles = single ? [18] : (rcd ? [13, 42] : [15, 41]);
+    const y = on ? 41 : 51;
+    return box(2, 4, width, 80, 4, "#b9c8cc") + box(0, 0, width, 80, 3, "url(#hc-ivory)", "#abb4b0") +
+      box(2, 19, core-4, 3.7, 0, "#497b9b") +
+      (single ? "" : line(`M${core/2} 0v80`, "#adb4ae", .9)) +
+      poles.map(x => screw(x, 9, 4.2) + screw(x, 72, 4.2)).join("") +
+      box(5, 37, core-10, 25, 2, "#465460") +
+      box(4, y+2, core-8, 9, 2, "#263d48") + box(3, y, core-6, 8, 2, "url(#hc-blue)", "#466e8a") +
+      label(core/2, 32, "C" + amp, 8.5, "#314650", 'font-weight="700"') +
+      (rcd ? line("M54 0v80", "#9da79e", 1) + box(60, 25, 13, 11, 2, "#eaa052", "#b07f50") +
+        label(66, 34, "T", 8, "#473f34") + label(66, 53, "30", 8.5, "#455456") + label(66, 61, "mA", 6, "#455456") : "") +
+      circle(core-7, 30, 1.8, tripped ? "#c97929" : on ? "#45816e" : "#8e9693");
+  }
+
+  function outlet() {
+    return box(2, 3, 58, 57, 7, "#bdcbd0") + box(0, 0, 58, 56, 6, "url(#hc-ivory)", "#aab1aa") +
+      box(5, 5, 48, 46, 5, "none", "#c0c5b9") + box(26.5, 12, 5, 11, 1, "#39464a") +
+      line("M16 29l5 8m21-8-5 8", "#38464b", 4.8) +
+      '<path d="M21 9Q29 6 37 9L46 28Q48 35 42 40L34 45V50H24V45L16 40Q10 36 12 28Z" fill="#64858d" fill-opacity=".26" stroke="#6f898d" stroke-width="1.2"/>' +
+      box(25, 45, 8, 13, 3, "#8da1a5", "#647d83") + line("M25 48h8m-8 4h8", "#667c80", 1);
+  }
+
+  function rocker(on) {
+    return box(2, 3, 48, 47, 6, "#bdcbd0") + box(0, 0, 48, 46, 5, "url(#hc-ivory)", "#aab4ad") +
+      box(9, 6, 30, 34, 3, "#8d9c97") + box(10, on ? 7 : 9, 28, 29, 2, "#e6e7db", "#b2bbb4") +
+      line("M20 12h8", on ? "#398879" : "#909e9c", 2.2);
+  }
+
+  function fan(on) {
+    return box(-3, 15, 7, 23, 2, "url(#hc-metal)") + box(-24, 35, 48, 6, 3, "#b5c2c3", "#84969d") +
+      circle(0, 0, 33, "#bccac8", "#71878e", 2) + circle(0, 0, 29, "#455d64") +
+      `<g class="${on ? "hc-spin" : ""}">` + [0, 90, 180, 270].map(a =>
+        `<path transform="rotate(${a})" d="M0 0Q-16-4-20-15Q-8-29 7-24Q13-15 0 0" fill="#97bab2"/>`).join("") + "</g>" +
+      [11, 20, 27, 31].map(r => circle(0, 0, r, "none", "#aebfc1", .9)).join("") +
+      [0, 30, 60, 90, 120, 150].map(a => line("M0 -30V30", "#bcc8c9", .8, `transform="rotate(${a})"`)).join("") +
+      circle(0, 0, 5.8, "url(#hc-metal)", "#81959b");
+  }
+
+  function kettle(on) {
+    return line("M15 -17Q38 -22 30 8Q27 21 17 21", "#a3adab", 7) +
+      line("M17 -16Q35 -20 28 8", "#344953", 3.5) +
+      '<path d="M-18-20Q-10-26 15-20L20 19Q20 28 12 30H-18Q-27 27-25 18L-20-9-29-19Z" fill="url(#hc-metal)" stroke="#879ba0" stroke-width="1.4"/>' +
+      box(-19, -24, 36, 6, 3, "#52676d") + box(-8, -28, 14, 5, 2, "#91a1a3") +
+      box(-2, -8, 5, 27, 2, "#739098") + box(-26, 29, 50, 7, 3, "#495c65", "#8c9b9f") +
+      circle(14, 32.5, 1.6, on ? "#f9ac6c" : "#66777b");
+  }
+
+  function airConditioner(on) {
+    return box(-69, -22, 138, 52, 9, "#b7c7cc") +
+      '<path d="M-69-16Q-69-25-60-25H59Q68-25 69-16L67 15Q66 22 59 23H-60Q-66 23-67 16Z" fill="url(#hc-ivory)" stroke="#9caeb2"/>' +
+      line("M-60 10h120", "#929f9e", 1.4) + box(-57, 14, 115, on ? 6 : 2.3, 2, "#52646a") +
+      line("M-54 17h108", "#9eaeac", 1) + label(45, 0, on ? "26°" : "·", 9, on ? "#325f54" : "#6a7879", 'font-family="monospace"');
+  }
+
+  function bulb(on, broken) {
+    return (on ? circle(0, 24, 53, "url(#hc-light)") : "") +
+      '<path d="M-11 10Q-11 15-17 21C-36 46-13 65 0 65S35 47 18 22Q11 14 11 10Z" fill="' +
+      (on ? "url(#hc-glass)" : "#607079") + '" stroke="' + (on ? "#ffdfa1" : "#96a6a8") + '" stroke-width="1.4"/>' +
+      line(broken ? "M-6 13l-3 24 4 5m11-7 2-22" : "M-6 13l2 26 4 4 4-4 2-26", broken ? "#ebe1c7" : on ? "#fff5bf" : "#b4bfbb", 1.6) +
+      box(-13, -10, 26, 24, 4, "url(#hc-metal)", "#86989e") +
+      [-4, 1, 6].map(y => line(`M-10 ${y+2}l20 -3`, "#7f8c90", 1.45)).join("") +
+      box(-16, -15, 32, 8, 3, "#415660", "#a0aeaf");
+  }
+
+  function render(container, state, options = {}) {
+    const reading = HomeCircuit.read(state);
+    const visibleFault = options.challenge ? null : state.fault;
+    const showLabels = options.labels !== false;
+    const caption = (x, y, text, size = 15) => showLabels ? label(x, y, text, size) : "";
+    const part = (id, x, y, x0, y0, w, h, art) =>
+      `<g class="hc-part ${options.selected === id ? "hc-selected" : ""}" transform="translate(${x} ${y})" data-part="${id}" ${options.probeMode ? "" : 'role="button" tabindex="0"'} aria-label="${names[id]}"><title>${names[id]}</title>
+      <rect class="hc-ring" x="${x0}" y="${y0}" width="${w}" height="${h}" rx="7"/>${art}</g>`;
+    const stateCaption = (x, y, id) => (showLabels ? circle(x-38, y-5, 2.6, reading.active[id] ? "#338657" : "#788b97") +
+      label(x, y, names[id], 16) : "");
+    const coreCaption = (x, y, name, id) => {
+      const text = state.trips[id] ? "跳闸" : state.breakers[id] ? "合" : "分";
+      return caption(x, y, name, 14) + (showLabels ? label(x, y+15, text, 11.5, state.trips[id] ? "#93410d" : "#455f72") : "");
+    };
+    function conductor(point, path) {
+      const lineType = point === "PE" ? "PE" : point.slice(-1);
+      const hit = options.probeMode ? `<path data-test-wire="${point}" role="button" aria-label="测量导线" d="${path}" fill="none" stroke="transparent" stroke-width="12" pointer-events="stroke" style="cursor:crosshair"/>` : "";
+      return wire(lineType, path) + hit;
+    }
+    const circuit = [
+      conductor("supply-L", "M26 169H86V155"), conductor("supply-N", "M26 189H133V155"),
+      conductor("supply-L", "M106 155V169H182V59H225V85"), conductor("supply-N", "M151 155V184H195V73H251V85"),
+      conductor("main-L", "M225 163V181H280V44H770"), conductor("main-N", "M251 163V195H294V61H944"),
+      conductor("PE", "M46 234V214H614"),
+      conductor("main-L", "M347 44V94"), conductor("main-N", "M376 61V94"),
+      conductor("main-L", "M562 44V94"), conductor("main-N", "M588 61V94"), conductor("main-L", "M770 44V94"),
+      conductor("socket-L", "M347 174V243H169V303"), conductor("socket-L", "M347 243V303"),
+      conductor("socket-N", "M376 174V260H133V303"), conductor("socket-N", "M311 260V303"),
+      conductor("PE", "M401 214V279H151V303"), conductor("PE", "M329 279V303"),
+      conductor("ac-L", "M562 174V247H590V303"), conductor("ac-N", "M588 174V226H554V303"),
+      conductor("PE", "M614 214V278H572V303"),
+      conductor("lighting-L", "M770 174V235H742V303"), conductor("lighting-L", "M770 235H890V303"),
+      conductor("main-N", visibleFault === "neutral-open" ? "M944 61V185" : "M944 61V196"),
+      conductor("lighting-N", visibleFault === "neutral-open" ? "M944 207V275H781V388H753" : "M944 196V275H781V388H753"),
+      conductor("lighting-N", "M929 275V388H901"),
+      conductor("lamp1-L", "M742 346V383"), conductor("lamp2-L", "M890 346V383"),
+      junction("L",347,44), junction("L",562,44), junction("N",376,61), junction("N",588,61),
+      junction("PE",401,214), junction("L",347,243), junction("N",311,260), junction("PE",329,279),
+      junction("L",770,235), junction("N",929,275)
+    ].join("");
+    const applianceCord = d => line(d, "#657780", 5) + line(d, "#93a1a9", 2.8);
+    const cords = applianceCord("M151 360C151 384 109 368 111 404Q111 428 138 436") +
+      applianceCord("M329 360C329 378 282 377 283 406Q284 438 312 449") +
+      applianceCord("M572 360C572 383 619 362 621 389V400");
+    const faultCaption = (x, y, text) => label(x,y,text,12,"#93410d",'paint-order="stroke" stroke="#ffffff" stroke-width="3"');
+    let mark = "";
+    if (visibleFault === "short") {
+      mark = conductor("lighting-L","M814 235V275") + junction("L",814,235) + junction("N",814,275) + faultCaption(847,260,"短接线");
+    } else if (visibleFault === "neutral-open") {
+      mark = circle(944,185,3.2,"#ffffff",colors.N,2) + circle(944,207,3.2,"#ffffff",colors.N,2) +
+        faultCaption(899,200,"中性线断点");
+    } else if (visibleFault === "lamp-open") {
+      mark = faultCaption(742,373,"灯丝断开");
+    } else if (visibleFault === "leak") {
+      mark = line("M348 420l17-14h19", "#ac6526", 1.2) +
+        faultCaption(417,405,"外壳绝缘故障") + faultCaption(424,422,"带电时经 PE 漏电");
+    }
+    const graphic = circuit + cords +
+      caption(119, 34, "进户配电", 16) + caption(377, 25, "插座分支回路", 16) +
+      caption(575, 25, "空调分支回路", 16) + caption(845, 25, "照明分支回路", 16) +
+      label(18, 174, "L", 13, colors.L) + label(18, 194, "N", 13, colors.N) +
+      part("meter",72,65,-4,-4,100,100,meter()) + caption(119, 58, "电能表", 13) +
+      part("main",210,84,-4,-4,64,88,breaker(56,HomeCircuit.ratings.main,state.breakers.main,false,false,false)) +
+      coreCaption(239, 29, "总开关", "main") +
+      part("socket",334,94,-4,-4,88,88,breaker(80,HomeCircuit.ratings.socket,state.breakers.socket,state.trips.socket,true,false)) +
+      coreCaption(461, 109, "带漏保空开", "socket") +
+      part("ac-breaker",547,94,-4,-4,64,88,breaker(56,HomeCircuit.ratings.ac,state.breakers.ac,state.trips.ac,false,false)) +
+      coreCaption(646, 109, "普通空开", "ac") +
+      part("lighting",752,94,-4,-4,44,88,breaker(36,HomeCircuit.ratings.lighting,state.breakers.lighting,state.trips.lighting,false,true)) +
+      coreCaption(834, 109, "普通空开", "lighting") +
+      part("earth",46,237,-36,-6,72,41,line("M0 -4v8m-13 0h26m-21 5h16m-12 5h8", colors.PE,2.2) + caption(0,34,"保护接地",12)) +
+      part("outlet1",122,303,-3,-4,64,63,outlet()) +
+      part("outlet2",300,303,-3,-4,64,63,outlet()) +
+      part("outlet-ac",543,303,-3,-4,64,63,outlet()) +
+      part("switch1",718,301,-4,-4,56,55,rocker(state.loads.lamp1)) +
+      part("switch2",866,301,-4,-4,56,55,rocker(state.loads.lamp2)) +
+      caption(699,332,"S₁",13) + caption(848,332,"S₂",13) +
+      part("fan",151,416,-39,-39,78,85,fan(reading.active.fan)) +
+      part("kettle",329,422,-34,-34,75,75,kettle(reading.active.kettle)) +
+      part("ac",572,423,-75,-32,150,68,airConditioner(reading.active.ac)) +
+      part("lamp1",742,397,-36,-19,72,90,bulb(reading.active.lamp1, visibleFault === "lamp-open")) +
+      part("lamp2",890,397,-36,-19,72,90,bulb(reading.active.lamp2)) +
+      stateCaption(151,489,"fan") + stateCaption(329,489,"kettle") + stateCaption(572,489,"ac") +
+      stateCaption(742,489,"lamp1") + stateCaption(890,489,"lamp2") + mark +
+      (state.fault === "overload" ? box(177,368,139,22,4,"#fff3e4","#d3a56d") +
+        label(246.5,383,"另接电暖器 1800 W",12,"#804012") : "");
+    const points = options.probeMode ? testPoints.map(([id,x,y,name]) =>
+      `<g class="hc-point ${options.selected === id ? "hc-chosen" : ""}" data-probe="${id}" role="button" tabindex="0" aria-label="检测${name}">
+      <title>检测${name}</title>${circle(x,y,13,"transparent")}<circle class="hc-halo" cx="${x}" cy="${y}" r="7.2" fill="#fffaee" stroke="#995400" stroke-width="1.8"/>${circle(x,y,2.8,"#b1600c")}</g>`
+    ).join("") : "";
+    const zoom = Number.isFinite(options.zoom) && options.zoom > 0 ? options.zoom : 1;
+    container.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="hc-diagram ${options.probeMode ? "hc-probing" : ""}" role="group" aria-label="家庭电路配电图" viewBox="0 0 1000 512" style="display:block;width:${zoom*100}%;height:auto;font-family:system-ui,'Microsoft YaHei',sans-serif">
+      ${defs}<rect width="1000" height="512" fill="url(#hc-grid)"/>${graphic}${points}</svg>`;
+    const svg = container.firstElementChild;
+    if (options.probeMode) HomeProbeTool.bind(svg, options, testPoints);
+    function activate(event) {
+      if (event.type === "keydown" && !["Enter"," "].includes(event.key)) return;
+      const target = event.target.closest("[data-part]");
+      if (!target) return;
+      if (options.probeMode) return;
+      event.preventDefault();
+      const id = target.dataset.part;
+      options.onPart?.(id);
+      if (event.type === "keydown") {
+        container.querySelector(`[data-part="${id}"]`)?.focus();
+      }
+    }
+    svg.addEventListener("click", activate);
+    svg.addEventListener("keydown", activate);
+  }
+
+  globalThis.HomeDiagram = {
+    render,
+    art: { defs, meter, breaker, fan, kettle, airConditioner, bulb }
+  };
+})();
+</script>
+<script>(() => {
+  "use strict";
+
+  const {ratings, watts, heaterWatts} = globalThis.HomeCircuit;
+  const voltage = 220;
+  const two = ["L", "N"];
+  const three = ["L", "N", "PE"];
+  const branches = ["socket", "ac", "lighting"];
+  const branchNames = {socket:"插座支路", ac:"空调支路", lighting:"照明支路", main:"总开关"};
+
+  function load(name, power, inputs) {
+    return {name, watts:power, group:"appliance", inputs, outputs:[], switchable:true,
+      description:inputs.includes("PE") ? "L、N 接入工作回路，PE 接金属外壳。" : "本例为两线用电器，通过 L、N 接入工作回路。"};
+  }
+  function part(name, group, inputs, outputs, description, switchable = false) {
+    return {name, group, inputs, outputs, description, switchable, watts:0};
+  }
+  const catalog = {
+    lamp:load("照明灯", watts.lamp1, two),
+    fan:load("电风扇", watts.fan, three),
+    tv:load("电视机", 120, two),
+    kettle:load("电热水壶", watts.kettle, three),
+    ac:load("空调", watts.ac, three),
+    heater:load("电暖器", heaterWatts, three),
+    meter:part("电能表", "protection", two, two, "将电能表串接在负载上游。模拟用电一段时间，表的示数按实际用电功率累计，单位为 kW·h。"),
+    breaker:part("空气开关", "protection", two, two, "本例为 10 A 双极断路器。相线过载后跳闸，分闸时同时断开 L、N。",true),
+    rcd:part("漏电保护器", "protection", two, two, "本例兼有 10 A 过流保护。L、N 电流之差达到 30 mA 时跳闸，试验按钮模拟电流不平衡。",true),
+    earth:part("接地体", "protection", [], ["PE"], "提供保护接地连接。保护线接至金属外壳，与各开关独立。"),
+    bus:part("三线母线槽", "connector", three, three, "L、N、PE 三根母线彼此绝缘，各自可向多条支线配电。"),
+    junction:part("分线端子", "connector", ["L"], ["L"], "本例端子用于分接相线，多条输出支线连接同一电气节点。"),
+    switch:part("灯开关", "connector", ["L"], ["L"], "串接在相线与灯之间，控制输出端的相线。",true),
+    outlet:part("三孔插座", "connector", three, three, "面对插座，左孔接 N，右孔接 L，上孔接 PE。输出端对应插头的三个触点。"),
+  };
+  const layouts = [
+    ["fan","socket",110], ["kettle","socket",292], ["ac","ac",508],
+    ["lamp","lighting",735], ["lamp","lighting",904],
+  ];
+
+  function directInputs(kind, branch) {
+    if (!branch) return {};
+    return Object.fromEntries(catalog[kind].inputs.map(line => [line,branch]));
+  }
+  function create(template = "example") {
+    if (template !== "empty" && template !== "example") throw new RangeError("未知搭建模板");
+    const devices = template === "empty" ? [] : layouts.map(([kind,branch,x], i) => ({
+      id:"device-" + (i+1), kind, x, y:355, branch, inputs:directInputs(kind,branch), on:true, trip:null
+    }));
+    return {
+      devices, nextId:devices.length+1,
+      breakers:{main:true, socket:true, ac:true, lighting:true},
+      trips:{main:null, socket:null, ac:null, lighting:null}, lastTrip:null,
+    };
+  }
+
+  function inputMap(device) {
+    // Accept snapshots from the earlier whole-cable builder.
+    return device.inputs || directInputs(device.kind,device.branch);
+  }
+  function indexDevices(state) {
+    return new Map(state.devices.map(d => [d.id,d]));
+  }
+
+  // Follow a conductor through matching terminals, including the parts it traverses.
+  // Keep the physical route when a contact opens, but mark it as de-energized.
+  function trace(state, devices, source, line) {
+    const path = [];
+    const visited = new Set();
+    let closed = true;
+    while (devices.has(source)) {
+      const part = devices.get(source);
+      if (visited.has(source) || !catalog[part.kind].outputs.includes(line)) break;
+      path.push(source);
+      visited.add(source);
+      if (part.kind === "earth") return {root:"earth", live:line==="PE", path};
+      if (catalog[part.kind].switchable && !part.on) closed = false;
+      source = inputMap(part)[line];
+    }
+    if (!branches.includes(source)) return {root:null,live:false,path};
+    const fed = state.breakers.main && (state.breakers[source] || (source === "lighting" && line === "N"));
+    return {root:source,live:line==="PE" || (closed && fed),path};
+  }
+
+  function read(state) {
+    const devices = indexDevices(state);
+    const active = {}, grounded = {}, branchOf = {}, devicePower = {}, returnPower = {}, deviceCurrent = {}, residualMa = {};
+    const readings = Object.fromEntries(branches.map(b => [b,{power:0,current:0}]));
+    let power = 0;
+    for (const device of state.devices) {
+      devicePower[device.id] = 0;
+      returnPower[device.id] = 0;
+    }
+    for (const device of state.devices) {
+      const spec = catalog[device.kind];
+      const inputs = inputMap(device);
+      const phase = trace(state,devices,inputs.L,"L");
+      const neutral = trace(state,devices,inputs.N,"N");
+      branchOf[device.id] = phase.root;
+      grounded[device.id] = device.kind === "earth" || (spec.inputs.includes("PE") && trace(state,devices,inputs.PE,"PE").live);
+      const supplied = phase.live && (!spec.inputs.includes("N") || (neutral.live && neutral.root === phase.root));
+      active[device.id] = device.kind === "earth" || (supplied && (!spec.switchable || device.on));
+      if (spec.group !== "appliance" || !active[device.id]) continue;
+      power += spec.watts;
+      readings[phase.root].power += spec.watts;
+      devicePower[device.id] = spec.watts;
+      for (const upstream of phase.path) devicePower[upstream] += spec.watts;
+      for (const upstream of neutral.path) returnPower[upstream] += spec.watts;
+    }
+    for (const b of branches) readings[b].current = readings[b].power / voltage;
+    for (const device of state.devices) {
+      deviceCurrent[device.id] = devicePower[device.id] / voltage;
+      residualMa[device.id] = Math.abs(devicePower[device.id] - returnPower[device.id]) * 1000 / voltage;
+    }
+    return {voltage,power,current:power/voltage,active,grounded,branchOf,devicePower,deviceCurrent,residualMa,branches:readings};
+  }
+
+  function protectiveDepth(state, device, devices) {
+    return trace(state,devices,inputMap(device).L,"L").path.length;
+  }
+  function tripModule(state, device, reason, reading) {
+    const current = reading.deviceCurrent[device.id];
+    return {...state,
+      devices:state.devices.map(d => d.id === device.id ? {...d,on:false,trip:reason} : d),
+      lastTrip:{branch:reading.branchOf[device.id],deviceId:device.id,kind:device.kind,reason,current,
+        power:reading.devicePower[device.id],rating:10,leakage:reason==="test" ? 30 : reading.residualMa[device.id]},
+    };
+  }
+
+  function protect(state) {
+    if (!state.breakers.main) return state;
+    let result = state;
+    let reading = read(result);
+    const deviceMap = indexDevices(state);
+    const protective = state.devices.filter(d => d.on && (d.kind === "breaker" || d.kind === "rcd"));
+    // Ideal selective coordination: an overloaded downstream device opens before its feeder.
+    protective.sort((a,b) => protectiveDepth(state,b,deviceMap)-protectiveDepth(state,a,deviceMap));
+    for (const device of protective) {
+      const residual = device.kind === "rcd" && reading.residualMa[device.id] >= 30;
+      const overload = reading.deviceCurrent[device.id] > 10;
+      if (residual || overload) {
+        result = tripModule(result,device,residual ? "leak" : "overload",reading);
+        reading = read(result);
+      }
+    }
+    let remaining = reading.power;
+    for (const branch of [...branches,"main"]) {
+      const power = branch === "main" ? remaining : reading.branches[branch].power;
+      if (power <= ratings[branch]*voltage) continue;
+      remaining -= power;
+      result = {...result,
+        breakers:{...result.breakers,[branch]:false}, trips:{...result.trips,[branch]:"overload"},
+        lastTrip:{branch,reason:"overload",power,current:power/voltage,rating:ratings[branch]},
+      };
+    }
+    return result;
+  }
+
+  function position(x,y) {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    return {x,y};
+  }
+
+  function withInputs(device, inputs) {
+    const lines = catalog[device.kind].inputs;
+    const first = lines.length && inputs[lines[0]];
+    const branch = branches.includes(first) && lines.every(line => inputs[line] === first) ? first : null;
+    return {...device,inputs,branch};
+  }
+
+  function editWiring(state, device, inputs) {
+    const index = indexDevices(state);
+    const changed = withInputs(device,inputs);
+    index.set(changed.id,changed);
+    for (const item of index.values()) {
+      const pins = inputMap(item);
+      if (!pins.L || !pins.N) continue;
+      const phase = trace(state,index,pins.L,"L").root;
+      const neutral = trace(state,index,pins.N,"N").root;
+      if (phase && neutral && phase !== neutral) return {error:"相线与中性线应来自同一支路，请先断开原连接。"};
+    }
+    return {device:changed};
+  }
+  function checkWire(state,id,line,source) {
+    const index = indexDevices(state);
+    const device = index.get(id);
+    if (!device || !catalog[device.kind].inputs.includes(line)) return {error:"请选中与导线对应的输入端。"};
+    if (source !== null) {
+      const upstream = index.get(source);
+      if (!branches.includes(source) && (!upstream || !catalog[upstream.kind].outputs.includes(line))) {
+        return {error:"请连接同线别的输出端和输入端。"};
+      }
+      if (source === id || trace(state,index,source,line).path.includes(id)) return {error:"这会形成回接，请选择上游的输出端。"};
+    }
+    const inputs = {...inputMap(device)};
+    if (source === null) delete inputs[line];
+    else inputs[line] = source;
+    return editWiring(state,device,inputs);
+  }
+  function wireError(state,id,line,source) {
+    return checkWire(state,id,line,source).error || "";
+  }
+  function act(state,action) {
+    if (!action) return state;
+    const {type,kind,id} = action;
+    if (type === "advance") {
+      if (!Number.isFinite(action.seconds) || action.seconds <= 0) return state;
+      const reading = read(state);
+      let measured = false;
+      const devices = state.devices.map(d => {
+        if (d.kind !== "meter" || !reading.active[d.id] || !reading.devicePower[d.id]) return d;
+        const energyKWh = (d.energyKWh || 0) + reading.devicePower[d.id] * action.seconds / 3600000;
+        if (!Number.isFinite(energyKWh)) return d;
+        measured = true;
+        return {...d,energyKWh};
+      });
+      return measured ? {...state,devices} : state;
+    }
+    if (type === "breaker") {
+      if (!Object.hasOwn(ratings,id)) return state;
+      return protect({...state,breakers:{...state.breakers,[id]:!state.breakers[id]},trips:{...state.trips,[id]:null}});
+    }
+    if (type === "add") {
+      const branch = action.branch ?? null;
+      const point = position(action.x,action.y);
+      if (!point || !Object.hasOwn(catalog,kind) || (branch !== null && !branches.includes(branch))) return state;
+      const device = withInputs({...point,id:"device-"+state.nextId,kind,on:true,trip:null},directInputs(kind,branch));
+      if (kind === "meter") device.energyKWh = 0;
+      return protect({...state,nextId:state.nextId+1,devices:[...state.devices,device]});
+    }
+    const index = state.devices.findIndex(d => d.id === id);
+    if (index < 0) return state;
+    const device = state.devices[index];
+    if (type === "remove") {
+      const devices = state.devices.filter(d => d.id !== id).map(d => {
+        const wires = Object.entries(inputMap(d));
+        if (!wires.some(([,source]) => source === id)) return d;
+        return withInputs(d,Object.fromEntries(wires.filter(([,source]) => source !== id)));
+      });
+      return protect({...state,devices});
+    }
+    let next;
+    if (type === "move") {
+      const point = position(action.x,action.y);
+      if (!point || (point.x===device.x && point.y===device.y)) return state;
+      next = {...device,...point};
+    } else if (type === "wire") {
+      const {error,device:changed} = checkWire(state,id,action.line,action.source);
+      if (error || inputMap(device)[action.line] === changed.inputs[action.line]) return state;
+      next = changed;
+    } else if (type === "connect") {
+      if (action.branch !== null && !branches.includes(action.branch)) return state;
+      const inputs = directInputs(device.kind,action.branch);
+      if (catalog[device.kind].inputs.every(line => inputs[line]===inputMap(device)[line])) return state;
+      const change = editWiring(state,device,inputs);
+      if (change.error) return state;
+      next = change.device;
+    } else if (type === "toggle" && catalog[device.kind].switchable) {
+      next = {...device,on:!device.on,trip:null};
+    } else if (type === "test" && device.kind === "rcd" && device.on) {
+      const reading = read(state);
+      if (!reading.active[id]) return state;
+      return tripModule(state,device,"test",reading);
+    } else return state;
+    const devices = state.devices.slice();
+    devices[index] = next;
+    const changed = {...state,devices};
+    return type === "move" ? changed : protect(changed);
+  }
+
+  globalThis.BuilderModel = {create,act,read,wireError,catalog,branches,branchNames,ratings,inputMap};
+})();
+</script>
+<script>(() => {
+  "use strict";
+
+  const model = globalThis.BuilderModel;
+  const art = globalThis.HomeDiagram.art;
+  let board;
+  let thumbnailId = 0;
+
+  function picture(kind, on, tripped = false) {
+    switch (kind) {
+      case "lamp": return `<g transform="translate(0,-22) scale(.88)">${art.bulb(on)}</g>`;
+      case "fan": return art.fan(on);
+      case "kettle": return art.kettle(on);
+      case "ac": return `<g transform="scale(.88)">${art.airConditioner(on)}</g>`;
+      case "tv": return `<rect x="-49" y="-29" width="98" height="61" rx="5" fill="#0b141c" stroke="#8a9a9d" stroke-width="2"/>
+        <rect x="-45" y="-25" width="90" height="51" rx="2" fill="${on ? "#205b6a" : "#1c2c37"}"/>
+        ${on ? '<circle cx="-21" cy="-10" r="5" fill="#e3cb8c"/><path d="M-45 20l22-18 17 11 17-22 34 26v9h-90Z" fill="#538e8e"/><path d="M-45 24l28-9 22 5 23-12 17 9v9h-90Z" fill="#345d60"/>' : ""}
+        <path d="M-22 39l6-6m38 6-6-6" stroke="#aab6b6" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="41" cy="29.5" r="1.6" fill="${on ? "#a3e5c0" : "#b88174"}"/> `;
+      case "heater": return `<rect x="-41" y="-29" width="82" height="65" rx="7" fill="url(#hc-ivory)" stroke="#95a3a6"/>
+        <rect x="-34" y="-17" width="68" height="43" rx="4" fill="#2c3a41"/>
+        <path d="M-27-8h54m-54 12h54m-54 12h54" stroke="${on ? "#f3ae68" : "#6f7778"}" stroke-width="4" stroke-linecap="round"/>
+        <path d="M-23-14v36m12-36v36M1-14v36m12-36v36m12-36v36" stroke="#98a3a0" stroke-width="1.6"/>
+        <circle cx="27" cy="-23" r="2.7" fill="#4c5f64"/><rect x="-33" y="33" width="13" height="6" rx="2" fill="#606f72"/><rect x="20" y="33" width="13" height="6" rx="2" fill="#606f72"/> `;
+      default: return artExtras(kind,on,tripped);
+    }
+  }
+
+  function artExtras(kind,on,tripped) {
+  switch(kind) {
+    case "meter": return `<g transform="translate(-35 -34) scale(.73)">${art.meter()}</g>`;
+    case "breaker": return `<g transform="translate(-23 -31) scale(.80)">${art.breaker(56,10,on,tripped,false,false)}</g>`;
+    case "rcd": return `<g transform="translate(-31 -31) scale(.76)">${art.breaker(80,10,on,tripped,true,false)}</g>`;
+    case "earth": return `<rect x="-22" y="18" width="44" height="6" rx="2" fill="#bad9c6"/><path d="M-1-20v38m-19 0h38m-30 6h23m-17 6h12" fill="none" stroke="#24784c" stroke-width="3.5"/><circle cy="-20" r="5" fill="#fff" stroke="#24784c" stroke-width="3"/>`;
+    case "bus": return `<rect x="-52" y="-28" width="104" height="56" rx="5" fill="url(#hc-metal)" stroke="#667f8f"/><rect x="-46" y="-23" width="92" height="46" rx="2" fill="#f5f8fa"/>
+      ${["L","N","PE"].map((c,i)=>`<path d="M-38 ${-15+i*15}h76" stroke="${lineStyles[c].color}" stroke-width="5" stroke-linecap="round"/>`+[-28,0,28].map(x=>`<circle cx="${x}" cy="${-15+i*15}" r="3.2" fill="#e7ebec" stroke="#5e7782"/>`).join("")).join("")}`;
+    case "junction": return `<rect x="-40" y="-19" width="80" height="40" rx="6" fill="#ede6d6" stroke="#83847d"/><rect x="-34" y="-10" width="68" height="20" fill="#c5a27a" stroke="#83705e"/>`+[-24,-8,8,24].map(x=>`<circle cx="${x}" r="6.4" fill="url(#hc-metal)" stroke="#717b7e"/><path d="M${x-3} 3l6-6" stroke="#586770"/>`).join("");
+    case "switch": return `<rect x="-27" y="-28" width="54" height="56" rx="5" fill="url(#hc-ivory)" stroke="#87969c"/><rect x="-16" y="-21" width="32" height="41" rx="3" fill="${on?"#eeeae0":"#dddcd5"}" stroke="#96a6a7"/><path d="M-7 ${on?-13:12}h14" stroke="${on?"#23806c":"#90989b"}" stroke-width="3"/>`;
+    case "outlet": return `<rect x="-29" y="-29" width="58" height="59" rx="6" fill="url(#hc-ivory)" stroke="#82939a"/><rect x="-24" y="-24" width="48" height="49" rx="4" fill="none" stroke="#aaaead"/><g stroke="#39474d" stroke-width="4.5"><path d="M0-18v11M-15 5l6 9m24-9-6 9"/></g>`;
+    default: return "";
+  }
+}
+
+  function thumbnail(kind) {
+    const prefix = "palette-" + (++thumbnailId) + "-";
+    const gradients = art.defs.replace(/<style>[\s\S]*?<\/style>/, "");
+    return `<svg viewBox="-72 -48 144 96" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      ${(gradients + picture(kind, true)).replaceAll("hc-", prefix)}</svg>`;
+  }
+
+  function text(x, y, content, size, color, anchor = "middle", weight = 500) {
+    return `<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${color}" font-size="${size}" font-weight="${weight}">${content}</text>`;
+  }
+
+
+  const lineStyles = {
+    L: {color:"#c33534", tint:"#ffefed", name:"相线"},
+    N: {color:"#226cc0", tint:"#edf5ff", name:"中性线"},
+    PE: {color:"#227749", tint:"#eaf7ed", name:"保护线"}
+  };
+  const lines = Object.keys(lineStyles);
+  const ports = {socket:355, ac:592, lighting:827};
+  const boardStyle = `<style>
+    .bc-svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;font-family:system-ui,"Microsoft YaHei",sans-serif}
+    .bc-svg [role=button]{cursor:pointer;outline:none;touch-action:manipulation}
+    .bc-svg [data-move]{cursor:grab;touch-action:none}
+    .bc-svg [data-device].moving [data-move]{cursor:grabbing}
+    .bc-svg .focus-ring{opacity:0;pointer-events:none;fill:none;stroke:#1979ac;stroke-width:1.8}
+    .bc-svg [role=button]:focus-visible>.focus-ring,.bc-svg [role=button]:hover>.focus-ring,.bc-svg .selected [data-move]>.focus-ring,.bc-svg .moving [data-move]>.focus-ring{opacity:1}
+    .bc-svg text{pointer-events:none}
+    .bc-svg .bc-wire:hover .conductor,.bc-svg .bc-wire:focus-visible .conductor{stroke-width:5}
+  </style>`;
+
+  function terminalPoint(device, id, line, side) {
+    if (!device) return {x:ports[id]+(lines.indexOf(line)-1)*30, y:151};
+    const list = model.catalog[device.kind][side==="in" ? "inputs" : "outputs"];
+    return {
+      x:device.x + (list.indexOf(line) - (list.length-1)/2)*32,
+      y:device.y + (side==="in" ? -49 : 64)
+    };
+  }
+
+  function terminal(id, line, side, x, y, name, connected, pending) {
+    const style = lineStyles[line];
+    const selected = pending?.id===id && pending.line===line && pending.side===side;
+    const candidate = pending && pending.id!==id && pending.line===line && pending.side!==side;
+    const title = name + " · " + style.name + (side === "in" ? "输入端" : "输出端");
+    return `<g transform="translate(${x} ${y})" data-${side}="${id}:${line}" role="button" tabindex="0" aria-label="${title}">
+      <title>${title}</title><rect x="-15" y="-13" width="30" height="26" fill="transparent"/>
+      ${candidate || selected ? `<rect x="-14" y="-11" width="28" height="22" rx="6" stroke="${selected?"#a45d08":"#2789ae"}" stroke-width="1.7" fill="white" stroke-dasharray="${selected?"none":"3 2"}"/>` : ""}
+      <rect x="-10.5" y="-7.5" width="21" height="15" rx="4" fill="${connected?style.tint:"#fff"}" stroke="${style.color}" stroke-width="${selected?2:1.4}" ${connected?"":'stroke-dasharray="3 1.4"'}/>
+      ${text(0,4,line,11,style.color,"middle",700)}
+      <rect x="-14" y="-11" width="28" height="22" rx="6" class="focus-ring"/></g>`;
+  }
+
+  function strand(line, path) {
+    return `<path d="${path}" fill="none" stroke="white" stroke-width="5.5" stroke-linejoin="round"/><path d="${path}" fill="none" stroke="${lineStyles[line].color}" stroke-width="2.6" stroke-linejoin="round"/>`;
+  }
+
+  function cabinet(state, data, pending) {
+    const ground = `<path d="M39 136v7m-11 0h22m-19 5h16m-12 5h8" fill="none" stroke="${lineStyles.PE.color}" stroke-width="2.5"/>`;
+    const top = 54, scale = .62;
+    const fixedSwitch = (branch, x, infoX, instrument, name) => {
+      const closed = state.breakers[branch], trip = state.trips[branch];
+      const status = trip ? "跳闸" : closed ? "合闸" : "断开";
+      const current = branch==="main" ? data.current : data.branches[branch].current;
+      return `<g data-breaker="${branch}" role="button" tabindex="0" aria-label="${name}，${status}，切换开关">
+        <title>${name} · 点击切换</title><rect x="${x-5}" y="${top-5}" width="${infoX-x+100}" height="63" fill="transparent"/>
+        <g transform="translate(${x} ${top}) scale(${scale})">${instrument}</g>
+        ${text(infoX,70,name,15,"#243e4d","start",700)}
+        ${text(infoX,87,current.toFixed(2)+" / "+model.ratings[branch]+" A",12,"#425a69","start")}
+        ${text(infoX,104,status,12,trip?"#a74b13":closed?"#22704d":"#636d76","start")}
+        <rect x="${x-4}" y="${top-5}" width="${infoX-x+94}" height="62" rx="5" class="focus-ring"/></g>`;
+    };
+    const mainX=145, mainL=mainX+15*scale, mainN=mainX+41*scale;
+    let wiring = strand("L","M18 114h35.5v-12") + strand("N","M18 123h64.2v-21") +
+      strand("L",`M65.7 102v5H112V39H${mainL}v15`) + strand("N",`M93.2 102v13H123V46H${mainN}v8`) +
+      strand("L",`M${mainL} 103.5v15H283V18H${ports.lighting-32+18*scale}`) +
+      strand("N",`M${mainN} 103.5v9H273V30H${ports.lighting}`) +
+      strand("PE",`M39 143v-10H${ports.lighting+30}`);
+    let branchArt = "";
+    for (const [id,center] of Object.entries(ports)) {
+      const single=id==="lighting", rcd=id==="socket", instrumentX=center-32;
+      const poleL=instrumentX+(single?18:rcd?13:15)*scale;
+      const poleN=instrumentX+(rcd?42:41)*scale;
+      const output=key=>terminalPoint(null,id,key,"out").x;
+      wiring += strand("L",`M${poleL} 18V${top}`) + strand("L",`M${poleL} 103.5V114H${output("L")}V151`);
+      if (single) wiring += strand("N",`M${center} 30V151`);
+      else wiring += strand("N",`M${poleN} 30V${top}`) + strand("N",`M${poleN} 103.5V119H${output("N")}V151`);
+      wiring += strand("PE",`M${output("PE")} 133V151`);
+      if (!single) wiring += `<circle cx="${poleL}" cy="18" r="3" fill="${lineStyles.L.color}"/><circle cx="${poleN}" cy="30" r="3" fill="${lineStyles.N.color}"/><circle cx="${output("PE")}" cy="133" r="3" fill="${lineStyles.PE.color}"/>`;
+      branchArt += fixedSwitch(id,instrumentX,center+30,art.breaker(single?36:rcd?80:56,model.ratings[id],state.breakers[id],state.trips[id],rcd,single),model.branchNames[id]);
+      for (const key of lines) branchArt += terminal(id,key,"out",output(key),151,model.branchNames[id],true,pending);
+    }
+    return `<rect x="6" y="5" width="988" height="161" fill="#f7fafb" stroke="#c3d3da" rx="7"/>
+      ${wiring}${ground}
+      ${text(12,110,"L",11,lineStyles.L.color)}${text(12,127,"N",11,lineStyles.N.color)}
+      ${text(72,41,"进户电能表",12,"#3f5663")}
+      <g transform="translate(45 47) scale(.61)">${art.meter()}</g>
+      ${text(77,151,"保护接地",11,"#246942","start")}
+      ${fixedSwitch("main",mainX,mainX+42,art.breaker(56,32,state.breakers.main,state.trips.main,false,false),"总开关")}
+      ${branchArt}`;
+  }
+
+  function drawDevice(device, data, selected, pending, number, used) {
+    const {id,kind,x,y,on} = device;
+    const spec = model.catalog[kind];
+    const name = spec.name + (number ? " " + number : "");
+    const active = data.active[id], module = spec.group!=="appliance";
+    const brokenPE = spec.inputs.includes("PE") && !data.grounded[id] && !module;
+    const icon = picture(kind, module ? on : active, device.trip);
+    const bottom = spec.outputs.length ? 69 : 59;
+    const contacts = [];
+    for (const side of ["in","out"]) {
+      const keys = side==="in" ? spec.inputs : spec.outputs;
+      for (const key of keys) {
+        const point = terminalPoint(device,id,key,side);
+        const linked = side === "in" ? Boolean(model.inputMap(device)[key]) : Boolean(used[`${id}:${key}`]);
+        contacts.push(terminal(id,key,side,point.x-x,point.y-y,name,linked,pending));
+      }
+    }
+    return `<g data-device="${id}" transform="translate(${x} ${y})" class="${selected?"selected":""}">
+      <g data-move="${id}" role="button" tabindex="0" aria-label="${name}，方向键移动">
+        <title>${name} · 拖动移动，方向键微调</title>
+        <rect x="-69" y="-39" width="138" height="${bottom+38}" rx="6" fill="transparent"/>
+        ${spec.inputs.map((line,i)=>{const xx=(i-(spec.inputs.length-1)/2)*32;return strand(line,`M${xx} -41v6l${-xx*.64} 12v5`);}).join("")}
+        ${module?'<rect x="-58" y="-39" width="116" height="96" rx="6" fill="#f8fafc" stroke="#c5d6e3"/>':""}
+        ${icon}
+        ${device.trip?text(56,-8,"跳闸",11,"#a25416"):""}
+        <text x="0" y="49" font-size="15" text-anchor="middle" font-weight="650" fill="#263f4e" stroke="white" stroke-width="4" paint-order="stroke">${name}</text>
+        ${!module?text(0,66,spec.watts+" W"+(brokenPE?" · 缺PE":""),12,brokenPE?"#995022":"#495f6c"):""}
+        <rect x="-71" y="-39" width="142" height="${bottom+42}" rx="7" class="focus-ring" stroke-dasharray="4 4"/>
+      </g>
+      ${spec.switchable ? `<g data-toggle="${id}" role="button" tabindex="0" aria-label="${name}开关，${on?"开":"关"}">
+        <title>切换${name}</title><circle cx="59" cy="20" r="15" fill="transparent"/>
+        <circle cx="59" cy="20" r="9.5" fill="${on?"#e8f5eb":"#eef1f3"}" stroke="${on?"#5a9e76":"#95a4aa"}"/>
+        <path d="M59 14v6m-3-4a5 5 0 1 0 6 0" fill="none" stroke="${on?"#347c55":"#687a83"}" stroke-width="1.6"/>
+        <circle cx="59" cy="20" r="13" class="focus-ring"/></g>`:""}
+      ${module && spec.inputs.length ? text(-48,-46,"入",10,"#526977","end") : ""}
+      ${module && spec.outputs.length ? text(-48,67,"出",10,"#526977","end") : ""}
+      ${contacts.join("")}</g>`;
+  }
+
+  function localPoint(svg, clientX, clientY) {
+    const matrix = svg.getScreenCTM();
+    if (!matrix || !matrix.a || !matrix.d) return null;
+    return new DOMPoint(clientX, clientY).matrixTransform(matrix.inverse());
+  }
+
+  function placement(x,y) {
+    if (x >= 6 && x <= 994 && y >= 5 && y <= 166) return null;
+    return {x:Math.round(x), y:Math.round(y)};
+  }
+
+  function pointAt(clientX, clientY) {
+    if (!board) return null;
+    const rect = (board.closest("#build-scroll") || board).getBoundingClientRect();
+    if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) return null;
+    const p = localPoint(board, clientX, clientY);
+    return p && placement(p.x,p.y);
+  }
+
+  function bind(svg, state, options) {
+    let drag = null;
+    const handlers = {toggle:"onToggle", breaker:"onBreaker"};
+    function activate(target) {
+      const terminal = target.closest("[data-in],[data-out],[data-wire]");
+      if (terminal) {
+        const side = terminal.hasAttribute("data-in") ? "in" : terminal.hasAttribute("data-out") ? "out" : "wire";
+        const [id,line] = terminal.dataset[side].split(":");
+        if (side === "wire") options.onWire?.({id,line});
+        else options.onTerminal?.({id,line,side});
+        return true;
+      }
+      for (const [attribute, callback] of Object.entries(handlers)) {
+        const control = target.closest("[data-" + attribute + "]");
+        if (control) {
+          options[callback]?.(control.dataset[attribute]);
+          return true;
+        }
+      }
+      return false;
+    }
+    svg.addEventListener("click", e => activate(e.target));
+    // Chromium can begin viewport panning on a touched SVG shape despite
+    // touch-action on its enclosing <g>. Claim only appliance-body gestures.
+    svg.addEventListener("touchstart", e => {
+      if (e.cancelable && (drag || e.target.closest("[data-move]"))) e.preventDefault();
+    }, {passive:false});
+    svg.addEventListener("pointerdown", e => {
+      const body = e.target.closest("[data-move]");
+      if (!body || e.button !== 0 || !e.isPrimary || drag) return;
+      const device = state.devices.find(d => d.id === body.dataset.move);
+      const p = localPoint(svg, e.clientX, e.clientY);
+      if (!device || !p) return;
+      drag = {device, start: p, x: device.x, y: device.y, pointer: e.pointerId, moved:false};
+      svg.setPointerCapture(e.pointerId);
+    });
+    function preview(x, y) {
+      const g = svg.querySelector(`[data-device="${drag.device.id}"]`);
+      g.setAttribute("transform", `translate(${x} ${y})`);
+      g.classList.toggle("moving", drag.moved);
+      svg.querySelector("[data-conductors]").innerHTML = wirePaths(state,options.selected,options.pending,{id:drag.device.id,x,y});
+    }
+    svg.addEventListener("pointermove", e => {
+      if (!drag || drag.pointer !== e.pointerId) return;
+      const p = localPoint(svg, e.clientX, e.clientY);
+      if (!p) return;
+      const dx = p.x - drag.start.x, dy = p.y - drag.start.y;
+      if (!drag.moved && Math.hypot(dx,dy)<3) return;
+      drag.moved = true;
+      const target = placement(drag.device.x+dx, drag.device.y+dy);
+      if (!target) return;
+      drag.x = target.x;
+      drag.y = target.y;
+      preview(drag.x, drag.y);
+    });
+    svg.addEventListener("pointerup", e => {
+      if (!drag || drag.pointer !== e.pointerId) return;
+      const completed = drag;
+      drag = null;
+      if (svg.hasPointerCapture(e.pointerId)) svg.releasePointerCapture(e.pointerId);
+      if (completed.moved) options.onMove(completed.device.id, completed.x, completed.y);
+      else options.onSelect(completed.device.id);
+    });
+    function cancel(e) {
+      if (!drag || drag.pointer !== e.pointerId) return;
+      drag.moved = false;
+      preview(drag.device.x, drag.device.y);
+      drag = null;
+    }
+    svg.addEventListener("pointercancel", cancel);
+    svg.addEventListener("lostpointercapture", cancel);
+    svg.addEventListener("keydown", e => {
+      const target = e.target.closest("[role=button]");
+      if (!target) return;
+      const id = target.dataset.move;
+      const delta = e.shiftKey ? 25 : 8;
+      const directions = {ArrowLeft:[-delta,0], ArrowRight:[delta,0], ArrowUp:[0,-delta], ArrowDown:[0,delta]};
+      if (id && directions[e.key]) {
+        const d = state.devices.find(item => item.id === id);
+        const [dx,dy] = directions[e.key];
+        const point = placement(d.x+dx, d.y+dy);
+        if (point) options.onMove(id, point.x, point.y);
+      } else if (id && (e.key === "Delete" || e.key === "Backspace")) {
+        options.onRemove?.(id);
+      } else if (e.key === "Escape") {
+        options.onCancel?.();
+      } else if (e.key === "Enter" || e.key === " ") {
+        if (id) options.onSelect(id);
+        else activate(target);
+      } else return;
+      e.preventDefault();
+      const key = Object.keys(target.dataset)[0];
+      board?.querySelector(`[data-${key}="${target.dataset[key]}"]`)?.focus({preventScroll:true});
+    });
+  }
+
+
+  function wirePaths(state, selected, pending, moved) {
+    const devices = state.devices.map(d=>moved?.id===d.id?{...d,x:moved.x,y:moved.y}:d);
+    const byId = new Map(devices.map(d=>[d.id,d]));
+    const drafts = [], wireGroups = [];
+    for (const device of devices) {
+      const segments = [];
+      for (const [line, source] of Object.entries(model.inputMap(device))) {
+        if (!source) continue;
+        const sourceDevice = byId.get(source);
+        if (!sourceDevice && !(source in ports)) continue;
+        const a = terminalPoint(sourceDevice,source,line,"out");
+        const b = terminalPoint(device,device.id,line,"in");
+        a.y += 7;
+        b.y -= 7;
+        const slot = lines.indexOf(line)-1;
+        let path, y;
+        if (b.y >= a.y+2) {
+          const direction = device.x>=(sourceDevice?.x??ports[source])?1:-1;
+          const delta=b.y-a.y;
+          y = a.y + Math.round(Math.min(80,delta*.48) - direction*slot*Math.min(9,delta*.16));
+          path = `M${a.x} ${a.y}V${y}H${b.x}V${b.y}`;
+        } else {
+          // Route behind or alongside a pair whose lower module feeds an upper input.
+          const srcX = sourceDevice?.x ?? ports[source];
+          const direction = device.x >= srcX ? 1 : -1;
+          let side = direction>0 ? Math.max(device.x,srcX)+76 : Math.min(device.x,srcX)-76;
+          if (!sourceDevice && b.y < 166) side = direction>0 ? Math.max(side,1010) : Math.min(side,-10);
+          const gutter = side+4*slot*direction;
+          y=a.y+11+slot*4;
+          path = `M${a.x} ${a.y}V${y}H${gutter}V${b.y-15+slot*4}H${b.x}V${b.y}`;
+        }
+        const key = `${device.id}:${line}`;
+        const highlight = (pending?.side==="in" && pending.id===device.id && pending.line===line) ||
+          (pending?.side==="out" && pending.id===source && pending.line===line);
+        const focused = highlight || selected===device.id;
+        segments.push(`<g class="bc-wire" data-wire="${key}" tabindex="0" role="button" aria-label="选择${model.catalog[device.kind].name}的${lineStyles[line].name}">
+          <title>${lineStyles[line].name} · 点击选择这根线</title>
+          <path d="${path}" fill="none" stroke="transparent" stroke-width="10" pointer-events="stroke"/>
+          <path d="${path}" fill="none" stroke="white" stroke-width="${focused?7:5.4}" pointer-events="none"/>
+          <path class="conductor" d="${path}" fill="none" stroke="${lineStyles[line].color}" stroke-width="${focused?3.6:2.7}" pointer-events="none"/></g>`);
+        drafts.push({source,line,x:a.x,y,exitX:b.x,direct:b.y>=a.y+2});
+      }
+      wireGroups.push(`<g data-cord="${device.id}" stroke-linejoin="round" stroke-linecap="round">${segments.join("")}</g>`);
+    }
+    // A shared terminal can feed several loads. Mark the true tee even when
+    // two routes share an entire horizontal segment before they diverge.
+    const dots = new Set();
+    function mark(x,y,line) {
+      dots.add(`<circle cx="${x}" cy="${y}" r="3.2" fill="${lineStyles[line].color}" pointer-events="none"/>`);
+    }
+    for (const a of drafts) {
+      if (a.x===a.exitX) continue;
+      for (const b of drafts) {
+        if (a===b || a.source!==b.source || a.line!==b.line) continue;
+        if (b.y>a.y) mark(a.x,a.y,a.line);
+        if (a.y!==b.y || !a.direct || !b.direct) continue;
+        if ((a.exitX-a.x)*(b.exitX-b.x)<0) mark(a.x,a.y,a.line);
+        if (a.exitX>Math.min(b.x,b.exitX) && a.exitX<Math.max(b.x,b.exitX)) mark(a.exitX,a.y,a.line);
+      }
+    }
+    return wireGroups.join("") + [...dots].join("");
+  }
+  function render(container, state, options = {}) {
+    const data = model.read(state), used = {};
+    const counts = {}, seen = {};
+    for (const d of state.devices) {
+      counts[d.kind] = (counts[d.kind] || 0) + 1;
+      for (const [line,source] of Object.entries(model.inputMap(d))) if (source) used[`${source}:${line}`] = true;
+    }
+    const items = state.devices.map(d=>{
+      seen[d.kind]=(seen[d.kind]||0)+1;
+      return drawDevice(d,data,options.selected===d.id,options.pending,counts[d.kind]>1?seen[d.kind]:0,used);
+    });
+    const index = state.devices.findIndex(d=>d.id===options.selected);
+    if (index>=0) items.push(items.splice(index,1)[0]);
+    const empty = state.devices.length?"":text(500,331,"从元件库拖入元件，点两个同色端子接线",18,"#637b89");
+    const body = `${art.defs}${boardStyle}
+      <rect data-workspace-grid width="1000" height="520" fill="url(#hc-grid)"/>
+      <g data-workspace-content>${empty}${cabinet(state,data,options.pending)}
+      <g data-conductors>${wirePaths(state,options.selected,options.pending)}</g>
+      ${items.join("")}</g>`;
+    container.innerHTML = `<svg class="bc-svg" viewBox="0 0 1000 520" role="group" aria-label="三线家庭配电工作区" xmlns="http://www.w3.org/2000/svg">${body.replaceAll("hc-","bc-art-")}</svg>`;
+    board = container.firstElementChild;
+    bind(board,state,options);
+  }
+  globalThis.BuildCanvas = { render, pointAt, placement, thumbnail };
+})();
+</script>
+<script>(() => {
+  "use strict";
+
+  // Keep the camera separate from the circuit SVG, which is redrawn after a switch or wire changes.
+  function attach({scroll, drawing, smaller, larger, fit, scale, hint}) {
+    let svg, world, grid, pan, width = 0, zoom = 1, fitWidth = false;
+    let x = 0, y = 0;
+    let minimum = 0.35;
+    const maximum = 4;
+
+    function paint() {
+      if (!svg || !width) return;
+      const base = Math.max(width, 620);
+      const paper = fitWidth ? width : base;
+      const factor = paper / (base * zoom);
+      drawing.style.minWidth = "0";
+      drawing.style.width = paper + "px";
+      const w = world.width * factor, h = world.height * factor;
+      svg.setAttribute("viewBox", [x, y, w, h].join(" "));
+      if (grid) {
+        grid.setAttribute("x",x);
+        grid.setAttribute("y",y);
+        grid.setAttribute("width",w);
+        grid.setAttribute("height",h);
+      }
+      scale.value = Math.round(zoom * 100) + "%";
+      smaller.disabled = zoom <= minimum;
+      larger.disabled = zoom >= maximum;
+      if (hint) hint.hidden = scroll.scrollWidth <= width + 1;
+    }
+
+    function refresh() {
+      const next = drawing.querySelector("svg");
+      if (!next || !scroll.clientWidth) return;
+      if (next !== svg) {
+        svg = next;
+        const box = svg.viewBox.baseVal;
+        world = {width: box.width, height: box.height};
+        grid = svg.querySelector("[data-workspace-grid]");
+      }
+      width = scroll.clientWidth;
+      paint();
+    }
+
+    function worldPoint(clientX, clientY) {
+      return new DOMPoint(clientX, clientY).matrixTransform(svg.getScreenCTM().inverse());
+    }
+
+    function zoomAt(value, clientX, clientY) {
+      if (!svg) return;
+      const rect = scroll.getBoundingClientRect();
+      const next = Math.max(minimum, Math.min(maximum, value));
+      const anchor = worldPoint(clientX ?? rect.left + rect.width/2, clientY ?? rect.top + rect.height/2);
+      x = anchor.x - (anchor.x - x) * zoom/next;
+      y = anchor.y - (anchor.y - y) * zoom/next;
+      zoom = next;
+      paint();
+    }
+
+    scroll.addEventListener("wheel", e => {
+      if (!svg || !e.deltaY) return;
+      e.preventDefault();
+      const units = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? scroll.clientHeight : 1;
+      const delta = Math.max(-240, Math.min(240, e.deltaY * units));
+      zoomAt(zoom * Math.exp(-delta * 0.0016), e.clientX, e.clientY);
+    }, {passive:false});
+    smaller.onclick = () => zoomAt(zoom - 0.2);
+    larger.onclick = () => zoomAt(zoom + 0.2);
+    fit.onclick = () => {
+      if (!svg || !width) return;
+      fitWidth = true;
+      const bounds = svg.querySelector("[data-workspace-content]")?.getBBox();
+      // Retain the example framing and include new parts and their wires outside it.
+      const left = bounds && bounds.x < 0 ? bounds.x-20 : 0;
+      const top = bounds && bounds.y < 0 ? bounds.y-20 : 0;
+      const right = bounds && bounds.x + bounds.width > world.width ? bounds.x + bounds.width+20 : world.width;
+      const bottom = bounds && bounds.y + bounds.height > world.height ? bounds.y + bounds.height+20 : world.height;
+      const factor = Math.max((right-left)/world.width,(bottom-top)/world.height);
+      zoom = width / Math.max(width,620) / factor;
+      minimum = Math.min(0.35,zoom);
+      x = (left + right - world.width*factor)/2;
+      y = (top + bottom - world.height*factor)/2;
+      scroll.scrollLeft = scroll.scrollTop = 0;
+      paint();
+    };
+    const onControl = el => el.closest('[role="button"],[data-part],[data-probe],[data-wire]');
+    function nativeTouchScroll() {
+      return !fitWidth && zoom === 1 && width < 620 && !x && !y;
+    }
+    scroll.addEventListener("pointerdown", e => {
+      if (!svg || e.button !== 0 || !e.isPrimary || onControl(e.target)) return;
+      if (e.pointerType === "touch" && nativeTouchScroll()) return;
+      pan = {id:e.pointerId, cx:e.clientX, cy:e.clientY, x, y, units:1/svg.getScreenCTM().a};
+      scroll.setPointerCapture(e.pointerId);
+    });
+    scroll.addEventListener("touchstart", e => {
+      if (e.cancelable && !nativeTouchScroll() && !onControl(e.target)) e.preventDefault();
+    }, {passive:false});
+    scroll.addEventListener("pointermove", e => {
+      if (!pan || pan.id !== e.pointerId) return;
+      x = pan.x - (e.clientX-pan.cx) * pan.units;
+      y = pan.y - (e.clientY-pan.cy) * pan.units;
+      paint();
+    });
+    scroll.addEventListener("lostpointercapture", e => {
+      if (pan?.id === e.pointerId) pan = null;
+    });
+    new ResizeObserver(() => { if (scroll.clientWidth !== width) refresh(); }).observe(scroll);
+    function revealPoint(point) {
+      if (!svg) return;
+      const rect = scroll.getBoundingClientRect();
+      const location = new DOMPoint(point.x,point.y);
+      let position = location.matrixTransform(svg.getScreenCTM());
+      if ((position.x < rect.left+24 || position.x > rect.right-24) && scroll.scrollWidth > scroll.clientWidth) {
+        scroll.scrollLeft += position.x - rect.left - rect.width/2;
+        position = location.matrixTransform(svg.getScreenCTM());
+      }
+      const center = worldPoint(rect.left+rect.width/2,rect.top+rect.height/2);
+      if (position.x < rect.left+24 || position.x > rect.right-24) x += point.x-center.x;
+      if (position.y < rect.top+24 || position.y > rect.bottom-24) y += point.y-center.y;
+      paint();
+    }
+    function visibleBounds() {
+      const rect = scroll.getBoundingClientRect();
+      const start = worldPoint(rect.left,rect.top), end = worldPoint(rect.right,rect.bottom);
+      return {left:start.x,top:start.y,right:end.x,bottom:end.y};
+    }
+    return {refresh,revealPoint,visibleBounds};
+  }
+  window.HomeViewport = {attach};
+})();
+</script>
+<script>(() => {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+  const model = window.BuilderModel;
+  const canvas = window.BuildCanvas;
+  const typicalBranch = { lamp: "lighting", switch: "lighting", ac: "ac" };
+  const templates = new Map();
+  let template = "home";
+  let pending = null;
+  const startHint = "点一个出线端，再点同字母的进线端接线。点已有导线可拆线；滚轮缩放，拖动空白处平移。";
+  let note = startHint;
+  const camera = HomeViewport.attach({scroll:$("build-scroll"), drawing:$("build-drawing"),
+    smaller:$("build-smaller"), larger:$("build-larger"), fit:$("build-fit"), scale:$("build-scale"), hint:$("build-pan-hint")});
+
+  function partName(id) {
+    if (model.branchNames[id]) return model.branchNames[id];
+    const devices = workspace().state.devices;
+    const device = devices.find(d => d.id === id);
+    if (!device) return "";
+    const same = devices.filter(d => d.kind === device.kind);
+    return model.catalog[device.kind].name + (same.length > 1 ? " " + (same.indexOf(device)+1) : "");
+  }
+
+  function tripMessage(trip) {
+    const name = trip.deviceId ? model.catalog[trip.kind].name : model.branchNames[trip.branch];
+    if (trip.reason === "test") return name + "试验跳闸。可合闸复位。";
+    if (trip.reason === "leak") return name + "检测到相线与中性线的电流差约 " + trip.leakage.toFixed(0) + " mA，已跳闸。";
+    return name + "过载跳闸，动作前 " + trip.current.toFixed(2) + " A，额定 " + trip.rating + " A。";
+  }
+
+  function workspace() {
+    if (!templates.has(template)) {
+      const initial = model.create(template === "home" ? "example" : "empty");
+      templates.set(template, {
+        state: initial, initial,
+        selected: null,
+        history: []
+      });
+    }
+    return templates.get(template);
+  }
+
+  const tripNote = document.createElement("p");
+  tripNote.className = "build-trip";
+  tripNote.hidden = true;
+  $("build-watts").closest("section").append(tripNote);
+
+  function recordUndo(draft) {
+    draft.history.push({state: draft.state, selected: draft.selected});
+    if (draft.history.length > 80) draft.history.shift();
+  }
+
+  function update(action, message) {
+    const draft = workspace();
+    const previous = draft.state;
+    const state = model.act(previous, action);
+    if (previous === state) {
+      if (action.type === "test") note = "试验前请接通漏保的 L、N 进线并合闸。";
+      if (action.type === "advance") note = "当前没有电能表记录到下游用电，累计电能保持原值。";
+      if (action.type === "connect") note = "请先检查下游线路，工作回路的 L、N 应来自同一支路。";
+      render();
+      return;
+    }
+    recordUndo(draft);
+    draft.state = state;
+    if (action.type === "add") draft.selected = state.devices.at(-1).id;
+    else if (action.type === "remove") draft.selected = null;
+    else if (action.id && action.type !== "breaker") draft.selected = action.id;
+    note = message || "";
+    if (state.lastTrip && state.lastTrip !== previous.lastTrip) {
+      note = tripMessage(state.lastTrip);
+    }
+    pending = null;
+    render();
+  }
+
+  function connect(id, branch) {
+    const device = workspace().state.devices.find(item => item.id === id);
+    if (!device) return;
+    pending = null;
+    if (device.branch === branch && (branch || !Object.keys(model.inputMap(device)).length)) {
+      note = branch ? "这个电器已接入" + model.branchNames[branch] + "。" : "这个电器的电源线已经断开。";
+      render();
+      return;
+    }
+    update({type:"connect", id, branch}, model.catalog[device.kind].name + (branch ? "已接入" + model.branchNames[branch] : "已断开连接") + "。");
+  }
+
+  function selectTerminal(pin) {
+    const draft = workspace();
+    if (!pin || !["in","out"].includes(pin.side)) return;
+    if (pending?.id === pin.id && pending.line === pin.line && pending.side === pin.side) return cancelWiring();
+    if (pending && pending.side !== pin.side) {
+      if (pending.line !== pin.line) {
+        note = "已选 " + pending.line + " 端。请选择另一元件的 " + pending.line + " 端。";
+        render();
+        return;
+      }
+      const input = pin.side === "in" ? pin : pending;
+      const output = pin.side === "out" ? pin : pending;
+      const error = model.wireError(draft.state, input.id, input.line, output.id);
+      if (error) { note = error; render(); return; }
+      update({type:"wire",id:input.id,line:input.line,source:output.id}, partName(output.id) + " → " + partName(input.id) + "，" + pin.line + " 已接通。");
+      return;
+    }
+    pending = pin;
+    draft.selected = model.branchNames[pin.id] ? null : pin.id;
+    note = "已选" + partName(pin.id) + "的 " + pin.line + (pin.side === "out" ? " 出线端，请点同线别的进线端。" : " 进线端，请点同线别的出线端。");
+    render();
+  }
+
+  function selectWire({id,line}) {
+    pending = null;
+    selectTerminal({id,line,side:"in"});
+  }
+
+  function unwire() {
+    if (pending?.side !== "in") return;
+    update({type:"wire",id:pending.id,line:pending.line,source:null}, "已拆下" + partName(pending.id) + "的 " + pending.line + " 导线。");
+  }
+
+  function select(id) {
+    workspace().selected = id;
+    pending = null;
+    note = id ? "已选中" + partName(id) + "。拖动或用方向键移动，点击带字母的端子接线。" : "从元件库拖入或点击添加元件。";
+    render();
+  }
+
+  function switchDevice(id) {
+    const device = workspace().state.devices.find(item => item.id === id);
+    if (device) update({type:"toggle", id}, partName(id) + (device.on ? "的开关已断开。" : "的开关已闭合。"));
+  }
+
+  function remove(id) {
+    if (id) update({type:"remove", id}, "已移除元件和与它相连的导线，可撤销。");
+  }
+
+  function cancelWiring() {
+    if (!pending) return;
+    pending = null;
+    note = "已取消改接。";
+    render();
+  }
+
+  const canvasHandlers = {
+    onSelect: select,
+    onMove(id,x,y) {
+      update({type:"move", id, x, y}, "元件已移动，导线随端子位置更新。");
+    },
+    onToggle: switchDevice,
+    onBreaker(id) {
+      const closing = !workspace().state.breakers[id];
+      const roles = {
+        main:"总开关控制全部分支。",
+        socket:"教材插座支路的漏保兼有过载、短路保护。",
+        ac:"教材图在这里画普通空开。现行新建住宅规范也要求空调插座回路具备剩余电流保护。",
+        lighting:"本例照明支路由普通空气开关提供过载、短路保护。"
+      };
+      update({type:"breaker", id}, model.branchNames[id] + (closing ? "已合闸。" : "已断开。") + roles[id]);
+    },
+    onTerminal: selectTerminal,
+    onWire: selectWire,
+    onRemove: remove,
+    onCancel: cancelWiring
+  };
+
+  function renderTerminals(device, spec) {
+    const section = $("build-terminals");
+    section.replaceChildren();
+    for (const [side, pins] of [["in",spec.inputs],["out",spec.outputs]]) {
+      if (!pins.length) continue;
+      const row = document.createElement("div");
+      row.className = "terminal-row";
+      row.append(side === "in" ? "进线" : "出线");
+      for (const line of pins) {
+        const button = document.createElement("button");
+        button.textContent = line;
+        button.dataset.line = line;
+        const source = model.inputMap(device)[line];
+        button.title = side === "in" ? (source ? "来自" + partName(source) : "尚未接线") : "选择此出线端";
+        button.setAttribute("aria-pressed",String(pending?.id === device.id && pending.line === line && pending.side === side));
+        button.onclick = () => selectTerminal({id:device.id,line,side});
+        row.append(button);
+      }
+      section.append(row);
+    }
+  }
+
+  function render() {
+    const {state, selected, history, initial} = workspace();
+    const result = model.read(state);
+    canvas.render($("build-drawing"), state, {...canvasHandlers, selected, pending});
+    camera.refresh();
+    $("build-count").textContent = state.devices.length + " 个元件";
+    $("build-amps").textContent = result.current.toFixed(2);
+    $("build-compact-amps").textContent = result.current.toFixed(2) + " A";
+    $("build-compact-amps").setAttribute("aria-label","干路电流 " + result.current.toFixed(2) + " 安");
+    $("build-watts").textContent = result.power.toLocaleString("zh-CN");
+    const tripped = Object.keys(state.trips).find(key => state.trips[key]) || state.devices.find(d => d.trip)?.id;
+    const status = $("build-status");
+    status.className = "state-chip" + (tripped ? " fault" : state.breakers.main ? "" : " off");
+    status.lastElementChild.textContent = tripped ? partName(tripped) + "跳闸" : state.breakers.main ? "总闸合闸" : "总闸断开";
+    tripNote.hidden = !state.lastTrip;
+    if (state.lastTrip) {
+      tripNote.textContent = "上次动作：" + tripMessage(state.lastTrip);
+    }
+    $("build-undo").disabled = !history.length;
+    $("build-reset").disabled = state === initial;
+    $("build-note").textContent = note;
+    const device = state.devices.find(item => item.id === selected);
+    $("build-inspector").hidden = !device;
+    $("build-selection-name").textContent = device ? partName(device.id) : "点选元件，查看接线";
+    $("build-pending").hidden = !pending;
+    if (pending) {
+      const source = device && model.inputMap(device)[pending.line];
+      $("build-wire-label").textContent = partName(pending.id) + " · " + pending.line + (pending.side === "in" ? " 进线" + (source ? " ← " + partName(source) : "未接") : " 出线");
+      $("build-unwire").hidden = pending.side !== "in" || !source;
+    }
+    if (device) {
+      const spec = model.catalog[device.kind];
+      const running = result.active[device.id];
+      const condition = running ? "正在工作" : !device.on ? "电器开关断开" : "工作回路未接通";
+      const pe = spec.inputs.includes("PE") ? (result.grounded[device.id] ? " · 外壳已接保护线" : " · 保护线未接通") : "";
+      $("build-selection-state").textContent = spec.watts ? spec.watts + " W · " + condition + pe : spec.description;
+      if (device.kind === "meter") $("build-selection-state").textContent = "累计 " + (device.energyKWh || 0).toFixed(4) + " kW·h，当前下游功率 " + result.devicePower[device.id] + " W。";
+      $("build-test").hidden = device.kind !== "rcd" && device.kind !== "meter";
+      $("build-test").textContent = device.kind === "meter" ? "模拟用电 1 分钟" : "漏保试验";
+      $("build-toggle").hidden = !spec.switchable;
+      $("build-toggle").textContent = spec.watts ? (device.on ? "关电器" : "开电器") : (device.on ? "分闸" : "合闸");
+      $("build-connection").closest("label").hidden = !spec.inputs.length;
+      $("build-connection").value = device.branch || (Object.keys(model.inputMap(device)).length ? "custom" : "none");
+      renderTerminals(device,spec);
+    }
+  }
+
+  function undo() {
+    const draft = workspace();
+    const prior = draft.history.pop();
+    if (!prior) return;
+    draft.state = prior.state;
+    draft.selected = prior.selected;
+    pending = null;
+    note = "已撤销上一步操作。";
+    render();
+  }
+
+  // Clicking the palette also works on touchscreens and with a keyboard.
+  function findSpace(branch) {
+    const devices = workspace().state.devices;
+    const view = camera.visibleBounds();
+    const anchor = {socket:320, ac:570, lighting:820}[branch] || (view.left+view.right)/2;
+    let best, bestScore = -Infinity;
+    for (const v of [0.6,0.8,0.4,0.2]) {
+      const y = view.top + v*(view.bottom-view.top);
+      for (const u of [0.1,0.25,0.4,0.55,0.7,0.85,0.95]) {
+        const x = view.left + u*(view.right-view.left);
+        if (!canvas.placement(x,y)) continue;
+        const gap = devices.reduce((min,d) => Math.min(min, Math.hypot((x-d.x)*0.85,y-d.y)), 155);
+        const score = gap - Math.abs(x-anchor)*0.08;
+        if (score > bestScore) { bestScore = score; best = {x,y}; }
+      }
+    }
+    return best || {x:(view.left+view.right)/2,y:230};
+  }
+
+  function add(kind, at) {
+    const route = $("build-route").value;
+    const branch = route === "auto" ? (typicalBranch[kind] || "socket") : route === "none" ? null : route;
+    const point = at || findSpace(branch);
+    const name = model.catalog[kind].name;
+    const message = branch && model.catalog[kind].inputs.length ? name + "已接入" + model.branchNames[branch] + "。" : name + "已放置，点击同字母的出线端和进线端接线。";
+    update({type:"add", kind, branch, x:point.x, y:point.y}, message);
+    if (!at) camera.revealPoint(point);
+  }
+
+  function populatePalette() {
+    const groups = {};
+    for (const [key,title] of [["protection","电源与保护"],["appliance","用电器"],["connector","连接件"]]) {
+      const group = document.createElement("details");
+      group.className = "palette-group";
+      group.dataset.group = key;
+      group.open = window.innerWidth > 740 || key === "appliance";
+      const heading = document.createElement("summary");
+      heading.textContent = title;
+      groups[key] = document.createElement("div");
+      groups[key].className = "palette-items";
+      group.append(heading,groups[key]);
+      $("build-palette").append(group);
+    }
+    const source = document.createElement("button");
+    source.className = "build-item";
+    source.disabled = true;
+    source.title = "进户线已接入配电板";
+    source.innerHTML = '<span class="build-preview">L/N</span><span><strong>进户线</strong><small>配电板自带</small></span>';
+    groups.protection.append(source);
+    const captions = {meter:"计量电能",breaker:"双极 · 10 A",rcd:"10 A / 30 mA",earth:"保护接地",bus:"L / N / PE",junction:"相线分接",switch:"控制相线",outlet:"左 N 右 L 上 PE"};
+    for (const [kind,{name,watts,group,description}] of Object.entries(model.catalog)) {
+      const button = document.createElement("button");
+      button.className = "build-item";
+      button.dataset.add = kind;
+      button.setAttribute("aria-label", "添加" + name + (watts ? "，" + watts + " 瓦" : ""));
+      button.title = description;
+      button.innerHTML = '<span class="build-preview" aria-hidden="true"></span><span><strong></strong><small></small></span><i class="build-grip" aria-hidden="true"></i>';
+      button.firstElementChild.innerHTML = canvas.thumbnail(kind);
+      button.querySelector("strong").textContent = name;
+      button.querySelector("small").textContent = watts ? watts + " W" : captions[kind];
+      button.addEventListener("pointerdown", startPaletteDrag);
+      button.addEventListener("click", event => {
+        if (event.detail === 0) add(kind);
+      });
+      groups[group].append(button);
+    }
+  }
+
+  function startPaletteDrag(event) {
+    if (event.button !== 0 || !event.isPrimary) return;
+    const button = event.currentTarget;
+    const {clientX:startX, clientY:startY, pointerId} = event;
+    const kind = button.dataset.add;
+    const board = $("build-drawing").closest(".panel");
+    let ghost = null;
+    button.setPointerCapture(pointerId);
+    function move(e) {
+      if (e.pointerId !== pointerId) return;
+      if (!ghost && Math.hypot(e.clientX-startX,e.clientY-startY) < 5) return;
+      if (!ghost) {
+        ghost = document.createElement("div");
+        ghost.className = "palette-ghost";
+        ghost.textContent = "＋ " + model.catalog[kind].name;
+        document.body.append(ghost);
+      }
+      ghost.style.transform = "translate(" + (e.clientX+12) + "px," + (e.clientY+12) + "px)";
+      board.classList.toggle("drop-ready", Boolean(canvas.pointAt(e.clientX,e.clientY)));
+    }
+    function finish(e) {
+      if (e.pointerId !== pointerId) return;
+      const dragged = Boolean(ghost) || Math.hypot(e.clientX-startX,e.clientY-startY) >= 5;
+      ghost?.remove();
+      board.classList.remove("drop-ready");
+      button.removeEventListener("pointermove",move);
+      button.removeEventListener("pointerup",finish);
+      button.removeEventListener("pointercancel",finish);
+      button.removeEventListener("lostpointercapture",finish);
+      if (button.hasPointerCapture(pointerId)) button.releasePointerCapture(pointerId);
+      if (e.type !== "pointerup") return;
+      if (!dragged) return add(kind);
+      const point = canvas.pointAt(e.clientX,e.clientY);
+      if (point) add(kind,point);
+      else {
+        note = "请在工作台的空白处松开，配电板周围都可以放置元件。";
+        $("build-note").textContent = note;
+      }
+    }
+    button.addEventListener("pointermove",move);
+    button.addEventListener("pointerup",finish);
+    button.addEventListener("pointercancel",finish);
+    button.addEventListener("lostpointercapture",finish);
+  }
+
+  $("build-template").onchange = event => {
+    template = event.target.value;
+    pending = null;
+    note = template === "empty" ? "拖入元件。在元件库选择「逐线手接」可从空端子开始接线。" : startHint;
+    render();
+  };
+  $("build-undo").onclick = undo;
+  $("build-reset").onclick = () => {
+    const draft = workspace();
+    if (draft.state === draft.initial) return;
+    recordUndo(draft);
+    draft.state = draft.initial;
+    draft.selected = pending = null;
+    note = "已恢复这块配电板的初始状态，可撤销。";
+    render();
+  };
+  $("build-toggle").onclick = () => switchDevice(workspace().selected);
+  $("build-delete").onclick = () => remove(workspace().selected);
+  $("build-test").onclick = () => {
+    const device = workspace().state.devices.find(d => d.id === workspace().selected);
+    if (device?.kind === "meter") update({type:"advance",seconds:60},"已按当前电路模拟用电 1 分钟。");
+    if (device?.kind === "rcd") update({type:"test",id:device.id},"已按下漏保试验按钮。");
+  };
+  $("build-unwire").onclick = unwire;
+  $("build-cancel").onclick = cancelWiring;
+  $("build-connection").onchange = e => connect(workspace().selected,e.target.value === "none" ? null : e.target.value);
+  document.addEventListener("keydown", event => {
+    if ($("builder").hidden || document.querySelector("dialog[open]")) return;
+    if (event.key === "Escape") cancelWiring();
+    if ((event.ctrlKey || event.metaKey) && !event.shiftKey && event.key.toLowerCase() === "z") {
+      event.preventDefault();
+      undo();
+    }
+  });
+
+  let initialized = false;
+  window.HomeBuilder = {
+    show() {
+      if (!initialized) {
+        populatePalette();
+        initialized = true;
+      }
+      render();
+    }
+  };
+})();
+</script>
+<script>(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const circuit = window.HomeCircuit;
+  const scenes = {
+    normal: { name: "正常供电", title: "关掉一盏灯，另一盏会怎样？", prompt: "点图中的灯开关，再观察另一盏灯和干路电流。试着断开照明分路开关，比较两次操作的影响范围。" },
+    "lamp-open": { name: "灯丝断路", title: "灯开关都闭合，为什么只有一盏灯熄灭？", prompt: "比较两盏灯和照明分路开关。用虚拟测电笔检查灯 1 的相线端，判断故障在公共线路还是在单个用电器。", why: "灯 1 的灯丝断开，该灯无法形成闭合回路。并联的灯 2 仍然发光。" },
+    short: { name: "照明支路短路", title: "为什么两盏灯同时熄灭，空调仍在工作？", prompt: "查看照明分路开关和跳闸前的记录，再观察插座与空调是否仍然有电。", why: "照明支路的相线与中性线在灯开关上游直接相连，短路电流使分路断路器跳闸，其他支路继续工作。" },
+    overload: { name: "插座支路过载", title: "多接一台电暖器，哪一级保护会动作？", prompt: "比较插座支路的额定电流与跳闸前读数。先关闭水壶，再尝试合上插座分路开关，观察其余负载。", why: "同一插座支路接入风扇、水壶和电暖器，总功率过大，电流超过示例额定值 10 A，持续过载使保护器动作。" },
+    leak: { name: "水壶漏电", title: "电流没超过 10 A，插座支路为何跳闸？", prompt: "观察跳闸前相线、中性线电流之差。再到教材对照中查看三脚插头的保护线接到哪里。", why: "水壶的相线与金属外壳之间绝缘损坏，部分电流经保护线返回。漏电保护装置检测到相线与中性线的电流不平衡并切断支路。" },
+    "neutral-open": { name: "照明中性线断路", title: "照明分路开关仍合闸，两盏灯为何都不亮？", prompt: "保持两只灯开关闭合，用虚拟测电笔分别检查照明支路的相线和中性线测点，比较灯的状态。", why: "照明支路公共中性线断开，两盏灯都失去回路。开关闭合时，断点下游的中性线经灯丝与相线相连，虚拟测电笔在此处也会发光。" }
+  };
+  const faults = Object.keys(scenes).filter(id => id !== "normal");
+  const branchNames = {main:"总开关", socket:"插座支路", ac:"空调支路", lighting:"照明支路"};
+  const partNames = { meter:"电能表",main:"总开关",socket:"插座分路保护器","ac-breaker":"空调分路开关",lighting:"照明分路开关",outlet1:"风扇插座",outlet2:"水壶插座","outlet-ac":"空调插座",fan:"电风扇",kettle:"电热水壶",ac:"空调",lamp1:"灯 1",lamp2:"灯 2",switch1:"灯 1 开关",switch2:"灯 2 开关",earth:"保护线" };
+  const partFacts = {
+    meter:"电能表装在家庭电路的进户处，累计记录用电器消耗的电能，常用单位为 kW·h。",
+    main:"总开关控制三条分支。断开总开关后，各分支停止供电，电源侧的进户相线仍有电。",
+    socket:"这只带漏保的空气开关兼有两种保护。过载或短路可触发过流保护，L、N 电流之差达到示例值 30 mA 可触发漏电保护。跳闸后，其他支路仍可工作。",
+    "ac-breaker":"教材图中的空调专用回路由普通空气开关控制。它保护过载和短路。按现行住宅项目规范，新建住宅的空调插座回路还须设剩余电流保护，详见“空开与漏保”。",
+    lighting:"照明支路的普通空气开关在持续过载或短路时切断电源。它没有专门的漏电检测功能。每盏灯的相线开关负责手动通断。",
+    outlet1:"正对三孔插座，左孔接中性线，右孔接相线，上孔接保护线。",
+    outlet2:"水壶的金属外壳通过三脚插头与保护线相连。正常工作电流经过相线和中性线。",
+    "outlet-ac":"空调插座接在专用分支上，保护线与设备的金属外壳相连。",
+    fan:"电风扇与电热水壶在插座支路中并联。本实验取工作功率 60 W。",
+    kettle:"电热水壶的示例功率为 1800 W。在 220 V 下，它工作时会使该支路电流增加约 8.18 A。",
+    ac:"空调示例功率为 1200 W。空调分路开关和用电器自身的开关都闭合时，空调才能工作。",
+    lamp1:"灯 1 的示例功率为 40 W。可用自己的开关控制，灯丝断开时即使开关闭合也无法发光。",
+    lamp2:"灯 2 的示例功率为 40 W。它和灯 1 并联，共用照明支路的供电线路。",
+    switch1:"灯 1 的开关与灯串联，接在相线与灯之间。断开它只切断灯 1 的工作回路。",
+    switch2:"灯 2 的开关与灯串联，接在相线与灯之间。断开它只切断灯 2 的工作回路。",
+    earth:"保护线绕过电能表和各开关，连接三孔插座的保护孔。用电器正常工作时，保护线不承担工作电流。"
+  };
+  const testNames = {"supply-L":"进户相线","supply-N":"进户中性线",PE:"保护线","lighting-L":"照明支路相线","lighting-N":"照明支路中性线（灯侧）","socket-L":"插座支路相线","socket-N":"插座支路中性线","ac-L":"空调支路相线","ac-N":"空调支路中性线","lamp1-L":"灯 1 开关与灯之间","lamp2-L":"灯 2 开关与灯之间"};
+  testNames["main-L"] = "总开关出线侧相线";
+  testNames["main-N"] = "总开关出线侧公共中性线";
+  const breakerIds = {main:"main",lighting:"lighting",socket:"socket","ac-breaker":"ac"};
+  const switchIds = {switch1:"lamp1",switch2:"lamp2"};
+  const branchParts = {main:"main",lighting:"lighting",socket:"socket",ac:"ac-breaker"};
+  let state = circuit.create(), challenge = false, solved = false, probeMode = false;
+  let building = true;
+  let selected = null, testPoint = null, taskNumber = 0, questionOrder = [];
+  let probeContact = null;
+  const camera = HomeViewport.attach({scroll:$("drawing-scroll"), drawing:$("drawing"),
+    smaller:$("smaller"), larger:$("larger"), fit:$("fit"), scale:$("zoom"), hint:document.querySelector(".scroll-help")});
+  let note = "", feedback = "", exploreScene = "normal";
+  const sceneMenu = $("scenario");
+  for (const [id, scene] of Object.entries(scenes)) {
+    sceneMenu.add(new Option(scene.name,id));
+    if (id !== "normal") $("answer").add(new Option(scene.name,id));
+  }
+  $("answer").add(new Option("选择可能的原因",""),0);
+  const pressed = (id,value) => $(id).setAttribute("aria-pressed", String(value));
+  const diagramOptions = () => ({onPart: selectPart, onProbe: measure, probeMode, selected: testPoint || selected,
+    contact: probeMode && testPoint && probeContact ? {...probeContact,live:circuit.probe(state,testPoint).live} : null,
+    labels:true, zoom:1, challenge: challenge && !solved});
+  function paintDiagram() {
+    HomeProbeTool.disconnect();
+    window.HomeDiagram.render($("drawing"), state, diagramOptions());
+    camera.refresh();
+  }
+  function tripEvidence() {
+    const trip = state.lastTrip;
+    if (!trip) return "";
+    const sample = trip.reason === "short" ? "电流瞬间急剧增大，超出量程" : "工作负载电流约 " + trip.current.toFixed(2) + " A，相线和中性线电流之差约 " + trip.leakage + " mA";
+    return "上次跳闸前的虚拟采样：" + branchNames[trip.branch] + "，" + sample + "。";
+  }
+  function renderDetail() {
+    $("probe-closeup").hidden = !probeMode;
+    $("probe-instruction").hidden = !probeMode;
+    $("lift-probe").hidden = !testPoint;
+    if (probeMode) {
+      $("detail-heading").textContent = "虚拟测电笔";
+      const r = testPoint && circuit.probe(state,testPoint);
+      $("detail-title").textContent = r ? testNames[testPoint] : "选择一个测点";
+      $("probe-closeup").innerHTML = HomeProbeTool.closeup(Boolean(r?.live));
+      $("detail-text").textContent = r ? (challenge && !solved ? (r.live ? "氖管发光。" : "氖管不发光。") : r.text) : "手指按住金属笔卡，笔尖对准导体。选择一个测点开始观察。";
+    } else {
+      $("detail-heading").textContent = "元件观察";
+      $("detail-title").textContent = selected ? partNames[selected] : "从进户线开始";
+      $("detail-text").textContent = selected ? partFacts[selected] : "沿相线经过电能表、总开关，找到三个并联的分支。点击图中的元件可查看其作用。";
+    }
+  }
+  function render() {
+    const data = circuit.read(state);
+    const tripped = Object.values(state.trips).some(Boolean);
+    const overall = $("overall");
+    overall.className = "state-chip " + (!state.breakers.main ? "off" : tripped ? "fault" : "");
+    overall.lastElementChild.textContent = !state.breakers.main ? "总闸断开" : tripped ? "支路跳闸" : "总闸合闸";
+    $("amps").textContent = data.current.toFixed(2);
+    $("volts").textContent = data.voltage;
+    $("watts").textContent = data.power.toLocaleString("zh-CN");
+    for (const row of $("switches").children) {
+      const branch = row.dataset.branch;
+      const badge = row.lastElementChild;
+      badge.textContent = state.trips[branch] ? "跳闸" : state.breakers[branch] ? "合闸" : "断开";
+      badge.className = state.trips[branch] ? "trip" : state.breakers[branch] ? "" : "open";
+      row.setAttribute("aria-label",branchNames[branch] + "，" + badge.textContent + "，点击切换");
+    }
+    pressed("challenge",!building && challenge);
+    pressed("explore",!building && !challenge);
+    const task=$("task"), rail=document.querySelector(".rail"), layout=document.querySelector(".layout");
+    if (challenge && task.parentElement !== rail) rail.prepend(task);
+    if (!challenge && task.parentElement !== layout) layout.append(task);
+    pressed("probe",probeMode); pressed("operate",!probeMode);
+    sceneMenu.hidden = $("scene-label").hidden = challenge;
+    $("next").hidden = !challenge;
+    $("board-note").textContent = note || (probeMode ? "仅作屏幕模拟。图上的测点代表可接触的导体测试端，氖管不亮不能证明真实线路可触摸。" : "点开关切换通断，点电表、插座或保护线查看用途。");
+    const scene = scenes[state.scenario];
+    $("task-label").textContent = challenge ? "故障挑战 · 第 " + taskNumber + " 题" : "观察任务";
+    $("task-title").textContent = challenge ? (solved ? "判断正确 · " + scene.name : "根据电路现象，找出故障原因。") : scene.title;
+    $("task-text").textContent = (challenge ? (solved ? scene.why : "先看哪些用电器停止工作，再查开关状态。必要时使用虚拟测电笔。") : scene.prompt) + (tripEvidence() ? " " + tripEvidence() : "");
+    $("answer-area").hidden = !challenge || solved;
+    $("repair").hidden = !state.fault || (challenge && !solved);
+    $("feedback").textContent = feedback;
+    paintDiagram();
+    renderDetail();
+  }
+  function initScene(id) {
+    state = circuit.create(id); selected = null; testPoint = null; solved = false;
+    probeMode = false; note = ""; feedback = "";
+    $("answer").value = ""; render();
+  }
+  function selectPart(id) {
+    if (!partNames[id]) return;
+    selected = id; testPoint = null;
+    const branch = breakerIds[id], load = switchIds[id] || (Object.hasOwn(circuit.watts,id) ? id : null);
+    if (branch) {
+      state = circuit.act(state,"toggleBreaker",branch);
+      note = state.trips[branch] ? branchNames[branch] + "再次跳闸。观察跳闸前的模拟记录。" : branchNames[branch] + (state.breakers[branch] ? "已合闸。" : "已断开。");
+    } else if (load) {
+      state = circuit.act(state,"toggleLoad",load);
+      note = partNames[load] + "的开关已" + (state.loads[load] ? "闭合" : "断开") + "，" + (circuit.read(state).active[load] ? "用电器正在工作。" : "用电器未工作。");
+    } else note = partNames[id] + " · " + partFacts[id];
+    if (!state.fault && state.scenario!=="normal" && state.breakers.main && state.breakers[["leak","overload"].includes(state.scenario)?"socket":"lighting"]) {
+      feedback = "故障已排除，原故障支路已恢复供电。" + scenes[state.scenario].why;
+    }
+    render();
+  }
+  function measure(id,location) {
+    if (!Object.hasOwn(testNames,id)) return;
+    testPoint = id;
+    probeContact = location;
+    note = testNames[id] + " · " + (circuit.probe(state,id).live ? "氖管发光。" : "氖管不发光。");
+    render();
+  }
+  for (const [id,name] of Object.entries(branchNames)) {
+    const b = document.createElement("button"); b.className="sw-row"; b.dataset.branch=id;
+    b.innerHTML="<span></span><span></span>"; b.firstElementChild.textContent=name;
+    b.onclick=()=>{probeMode=false;selectPart(branchParts[id]);}; $("switches").append(b);
+  }
+  sceneMenu.onchange = () => {exploreScene = sceneMenu.value; initScene(exploreScene);};
+  function nextChallenge() {
+    const previous = state.scenario;
+    if (!questionOrder.length) {
+      questionOrder = faults.slice();
+      for (let i=questionOrder.length-1;i>0;i--) {
+        const j=Math.floor(Math.random()*(i+1));
+        [questionOrder[i],questionOrder[j]]=[questionOrder[j],questionOrder[i]];
+      }
+      if (questionOrder[0]===previous) [questionOrder[0],questionOrder[1]]=[questionOrder[1],questionOrder[0]];
+    }
+    taskNumber++; initScene(questionOrder.shift());
+  }
+  function chooseMode(mode) {
+    building = mode === "build";
+    $("builder").hidden = !building;
+    $("textbook-workspace").hidden = building;
+    pressed("build",building);
+    $("mode-intro").textContent = {
+      build: "拖入一只电器，观察干路电流怎样改变。",
+      explore: "断开一条支路，哪些用电器还在工作？",
+      challenge: "看灯的亮灭、开关的位置和测电笔读数，找出故障。"
+    }[mode];
+    if (building) {
+      pressed("challenge",false);
+      pressed("explore",false);
+      window.HomeBuilder.show();
+    } else if (mode === "challenge" && !challenge) {
+      challenge = true;
+      nextChallenge();
+    } else if (mode === "explore" && challenge) {
+      challenge = false;
+      initScene(exploreScene);
+    } else {
+      render();
+    }
+  }
+  for (const mode of ["build","explore","challenge"]) $(mode).onclick=()=>chooseMode(mode);
+  $("next").onclick=nextChallenge;
+  $("reset").onclick=()=>initScene(state.scenario);
+  for (const [id,mode] of [["probe",true],["operate",false]]) $(id).onclick=()=>{
+    probeMode=mode;testPoint=null;note="";render();
+  };
+  $("check").onclick=()=>{
+    const choice = $("answer").value;
+    solved = choice === state.scenario;
+    feedback = solved ? "可以模拟排除故障，再检查支路能否恢复供电。" : choice ? "这个原因与当前现象不符。对照灯的工作状态、分闸位置和测电结果，再试一次。" : "请先选择一个故障原因。";
+    render();
+  };
+  $("repair").onclick=()=>{
+    const branch = ["overload","leak"].includes(state.fault) ? "socket" : "lighting";
+    if (state.breakers.main && state.breakers[branch]) {
+      feedback = "请先在图中断开" + branchNames[branch] + "的分路开关或总开关，再模拟排故。";
+    } else {
+      const cause = state.fault;
+      state=circuit.act(state,"repair");
+      const fixed = {"lamp-open":"已更换断丝灯泡",short:"已清除相线与中性线间的短接",overload:"已移除额外电暖器",leak:"已修复水壶的绝缘","neutral-open":"已恢复照明支路中性线的连接"};
+      feedback=fixed[cause]+"。合上断开的开关，观察哪些用电器恢复工作。";
+      note=feedback;
+    }
+    render();
+  };
+  const refs = {
+    distribution:[["distribution","图 19.2-11　家庭电路配电示意图","139"]],
+    schematic:[["schematic","图 19.2-9　家庭电路简化图","138"]],
+    parts:[["fuse","图 19.2-2　熔断器","135"],["breaker","图 19.2-3　一种常见的低压断路器","135"],["socket","图 19.2-7　三孔插座和三脚插头","137"],["rcd","图 19.2-8　漏电保护器","137"]]
+  };
+  function showReference(view="distribution") {
+    $("dialog-title").textContent="教材对照";
+    const body=$("reference-body");
+    body.innerHTML='<div class="ref-tabs"></div><div id="figures"></div><p>来源：人教版《物理》九年级全一册，第十九章。</p>';
+    for (const [key,name] of [["distribution","配电示意图"],["schematic","家庭电路简化图"],["parts","元件实物与接线"]]) {
+      const b = document.createElement("button");
+      b.textContent = name;
+      b.setAttribute("aria-pressed", String(key === view));
+      b.onclick = () => {
+        showReference(key);
+        body.querySelector('[aria-pressed="true"]').focus();
+      };
+      body.firstElementChild.append(b);
+    }
+    const figures = $("figures");
+    figures.className = view === "parts" ? "ref-grid" : "";
+    for (const [file,label,page] of refs[view]) {
+      const figure = document.createElement("figure");
+      const img = document.createElement("img");
+      const caption = document.createElement("figcaption");
+      img.src = "assets/textbook-" + file + ".webp";
+      img.alt = label;
+      caption.textContent = label + " · 第 " + page + " 页";
+      figure.append(img, caption);
+      figures.append(figure);
+    }
+    if (!$("reference").open) $("reference").showModal();
+  }
+  $("book").onclick=()=>showReference();
+  function showProtectionGuide() {
+    $("dialog-title").textContent = "空气开关与漏电保护器";
+    const body = $("reference-body");
+    body.replaceChildren($("protection-content").content.cloneNode(true));
+    for (const button of body.querySelectorAll("[data-protection-scene]")) {
+      button.onclick = () => {
+        const id = button.dataset.protectionScene;
+        $("reference").close();
+        chooseMode("explore");
+        sceneMenu.value = exploreScene = id;
+        initScene(id);
+        sceneMenu.focus({preventScroll:true});
+      };
+    }
+    $("reference").showModal();
+  }
+  document.querySelectorAll("[data-protection-guide]").forEach(button => {
+    button.onclick = showProtectionGuide;
+  });
+  $("assumptions").onclick=()=>{
+    $("dialog-title").textContent="模型说明";
+    if (building) {
+      $("reference-body").innerHTML = `<h3>配电板与电源线</h3>
+        <p>红色 L 是相线，蓝色 N 是中性线，绿色 PE 是保护线。接通 L 和 N 构成工作回路。三线用电器的 PE 接金属外壳，缺失 PE 时电器仍可能工作。进户线、电能表、总开关及三条分支属于配电板的固定部分。</p>
+        <p>每根导线连接同线别的出线端与进线端。一个出线端可分接多条线，每个进线端接一根线。本模式限同一支路的正常配线与断线，短路和外壳漏电现象可在“教材探究”中观察。电能表按模拟用电时间累计电能。</p>
+        <h3>功率、电流与跳闸</h3>
+        <p>进户电压取 220 V 有效值，功率因数取 1，忽略线损。各支路电流等于正在工作的电器总功率除以 220 V。示例额定电流为插座支路 10 A、照明支路 10 A、空调支路 16 A、总开关 32 A。</p>
+        <p>超过额定电流时，模拟器压缩热脱扣的等待过程，优先切除过载支路。跳闸后，先减少负荷，再手动合闸。真实装置的动作时间取决于过载程度和保护器特性。</p>`;
+      $("reference").showModal();
+      return;
+    }
+    $("reference-body").innerHTML="<h3>线路与测量</h3><p>接线依据教材图 19.2-11 重绘。图中长度、元件大小和位置按教学需要调整。颜色和字母用于区分导线。测电笔只显示理想条件下氖管是否发光，不能显示电压数值，也不能用来确认真实线路可以接触。</p><h3>电流与功率</h3><p>进户端交流电压取有效值 220 V，忽略线路电阻，假设用电器功率因数为 1。工作时按给定功率计算，干路电流 I = P总 / U。图中的电能表用于识别元件，右侧读数由虚拟仪表给出。</p><h3>保护装置</h3><p>本例取总开关 32 A、插座支路 10 A、空调支路 16 A、照明支路 10 A。插座支路采用兼有过电流保护的漏电保护器，示例剩余动作电流为 30 mA。漏电情境取水壶经保护线产生 60 mA 漏电。模型假设故障由本支路优先切除，跳过热脱扣等待过程。短路电流受真实线路阻抗限制，本实验只作定性判断。</p><p>进入故障情境时，保护器已执行动作。实时读数表示动作后的稳态，跳闸前的虚拟采样用于对照。操作仅限屏幕模拟。</p>";
+    $("reference").showModal();
+  };
+  $("close-dialog").onclick=()=>$("reference").close();
+  $("lift-probe").onclick = () => {
+    testPoint = null;
+    probeContact = null;
+    note = "";
+    render();
+  };
+  $("probe-guide").onclick = () => {
+    $("dialog-title").textContent = "测电笔的握法与读数";
+    const reading = testPoint ? circuit.probe(state,testPoint) : null;
+    $("reference-body").innerHTML = `<div class="probe-guide-model">${HomeProbeTool.gripGuide(Boolean(reading?.live))}</div>
+      <p><b>手指按住金属笔卡，其余手指握住绝缘笔身。</b>前端金属笔尖接触被测导体，手指避开笔尖。透过观察窗看氖管是否发光。</p>
+      <figure><img src="${HomeProbeArt.source}" alt="教材测电笔结构、正确与错误握法"><figcaption>人教版《物理》九年级全一册 · ${HomeProbeArt.caption}</figcaption></figure>`;
+    $("reference").showModal();
+  };
+  $("reference").onclick=e=>{if(e.target===$("reference") && (e.offsetX<0||e.offsetX>e.target.clientWidth||e.offsetY<0||e.offsetY>e.target.clientHeight)) e.target.close();};
+  chooseMode(location.hash === "#textbook" ? "explore" : location.hash === "#challenge" ? "challenge" : "build");
+})();
+</script></body></html>
